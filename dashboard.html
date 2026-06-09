@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dashboard — NEXUS</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #0a0a0f;
+  --paper: #f8f5f0;
+  --red: #e8200c;
+  --gold: #d4a017;
+  --mid: #3a3a4a;
+  --light: #e8e4dc;
+  --white: #ffffff;
+  --sidebar-w: 260px;
+  --blue: #3498db;
+  --green: #2ecc71;
+  --purple: #9b59b6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  display: flex;
+  min-height: 100vh;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: var(--sidebar-w);
+  background: rgba(255,255,255,0.02);
+  border-right: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; bottom: 0; left: 0;
+  z-index: 100;
+}
+.brand {
+  padding: 30px 40px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 38px;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 4px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.brand span { color: var(--red); }
+.brand img{height:80px;display:block;opacity:1}
+
+.nav-menu {
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  color: rgba(255,255,255,0.6);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 6px;
+  transition: all 0.2s;
+  cursor: pointer;
+  user-select: none;
+}
+.nav-link:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--white);
+}
+.nav-link.active {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(232,32,12,0.3);
+}
+.nav-icon {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.sidebar-signout {
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+.sidebar-signout .signout-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 13px 18px;
+  border: 1px solid rgba(232,32,12,0.45);
+  border-radius: 30px;
+  color: var(--red);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.sidebar-signout .signout-link:hover {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(232,32,12,0.25);
+}
+
+/* MAIN CONTENT */
+.main-content {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* TOPBAR */
+.topbar {
+  height: 80px;
+  padding: 0 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(255,255,255,0.03);
+  padding: 10px 20px;
+  border-radius: 30px;
+  width: 300px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+.search-bar input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  width: 100%;
+}
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.logged-in-email {
+  max-width: 280px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: rgba(255,255,255,0.03);
+  color: rgba(255,255,255,0.78);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  border-radius: 30px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.btn-outline {
+  padding: 10px 20px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent;
+  color: var(--white);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-outline:hover { background: var(--white); color: var(--ink); }
+
+/* DASHBOARD SECTIONS */
+.dashboard-body {
+  padding: 50px;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+}
+
+/* Section visibility */
+.dashboard-section {
+  display: none;
+  animation: sectionFadeIn 0.5s ease forwards;
+}
+.dashboard-section.active {
+  display: block;
+  min-width: 0;
+  width: 100%;
+}
+@keyframes sectionFadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.welcome-header { margin-bottom: 40px; }
+.welcome-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.welcome-header p {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 50px;
+}
+.stat-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  padding: 30px;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; width: 4px; height: 100%;
+  background: var(--red);
+}
+.stat-card:nth-child(2)::before { background: var(--gold); }
+.stat-card:nth-child(3)::before { background: #3498db; }
+
+.stat-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 16px;
+}
+.stat-value {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--white);
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px; background: rgba(255,255,255,0.05);
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.article-card {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s, border-color 0.3s;
+}
+.article-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(255,255,255,0.2);
+}
+.article-thumb {
+  height: 160px;
+  overflow: hidden;
+  position: relative;
+}
+.article-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.5s;
+}
+.article-card:hover .article-thumb img { transform: scale(1.05); }
+.article-tag {
+  position: absolute;
+  top: 12px; left: 12px;
+  background: var(--red);
+  color: var(--white);
+  font-size: 9px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 10px; border-radius: 2px;
+}
+.article-info {
+  padding: 24px;
+}
+.article-info h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}
+.article-info p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* =================== */
+/* SAVED ARTICLES      */
+/* =================== */
+.saved-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 32px;
+}
+.saved-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+}
+.saved-count {
+  background: rgba(232,32,12,0.15);
+  color: var(--red);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 6px 16px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+.saved-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.filter-chip {
+  padding: 8px 18px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-chip:hover {
+  border-color: rgba(255,255,255,0.3);
+  color: var(--white);
+}
+.filter-chip.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: var(--white);
+}
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.saved-item {
+  display: flex;
+  gap: 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.saved-item::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; bottom: 0; width: 3px;
+  background: var(--red);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.saved-item:hover {
+  border-color: rgba(255,255,255,0.15);
+  transform: translateX(4px);
+}
+.saved-item:hover::before { opacity: 1; }
+.saved-item-img {
+  width: 140px;
+  min-height: 100px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.saved-item-img img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.saved-item-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.saved-item-content .tag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.saved-item-content .mini-tag {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.saved-item-content .date-text {
+  font-size: 11px;
+  color: rgba(255,255,255,0.35);
+}
+.saved-item-content h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  line-height: 1.4;
+  margin-bottom: 6px;
+}
+.saved-item-content p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+/* =================== */
+/* MY FEED             */
+/* =================== */
+.feed-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 32px;
+}
+.feed-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 4px;
+}
+.feed-header p {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.feed-sort {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.feed-sort label {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+.feed-sort select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+}
+.feed-sort select option {
+  background: var(--ink);
+}
+.feed-categories {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.feed-card {
+  display: flex;
+  gap: 20px;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.3s;
+  cursor: pointer;
+}
+.feed-card:hover {
+  border-color: rgba(255,255,255,0.15);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.feed-card-img {
+  width: 200px;
+  min-height: 180px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.feed-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.4s;
+}
+.feed-card:hover .feed-card-img img {
+  transform: scale(1.05);
+}
+.feed-card-body {
+  padding: 24px 24px 24px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.feed-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.feed-card-meta .source {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.feed-card-meta .dot {
+  width: 3px; height: 3px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.3);
+}
+.feed-card-meta .time {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+}
+.feed-card-body h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+.feed-card-body p {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* =================== */
+/* READING HISTORY     */
+/* =================== */
+.history-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.history-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+}
+.clear-history-btn {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.6);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.2s;
+}
+.clear-history-btn:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(232,32,12,0.08);
+}
+.history-timeline {
+  position: relative;
+  padding-left: 36px;
+}
+.history-timeline::before {
+  content: '';
+  position: absolute;
+  left: 14px; top: 0; bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, var(--red), rgba(255,255,255,0.05));
+  border-radius: 2px;
+}
+.history-day {
+  margin-bottom: 40px;
+}
+.history-day-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--red);
+  margin-bottom: 20px;
+  position: relative;
+}
+.history-day-label::before {
+  content: '';
+  position: absolute;
+  left: -29px; top: 50%; transform: translateY(-50%);
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--red);
+  box-shadow: 0 0 12px rgba(232,32,12,0.5);
+}
+.history-items {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.history-item {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 8px;
+  padding: 16px 20px;
+  transition: all 0.25s;
+  cursor: pointer;
+}
+.history-item:hover {
+  border-color: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.04);
+}
+.history-item-thumb {
+  width: 60px; height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.history-item-thumb img {
+  width: 100%; height: 100%; object-fit: cover;
+}
+.history-item-content {
+  flex: 1;
+}
+.history-item-content h5 {
+  font-family: 'Playfair Display', serif;
+  font-size: 14px;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+.history-item-content .history-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+}
+.history-item-content .history-meta .read-time {
+  color: var(--gold);
+  font-weight: 600;
+}
+.progress-ring {
+  width: 40px; height: 40px;
+  position: relative;
+  flex-shrink: 0;
+}
+.progress-ring svg {
+  width: 100%; height: 100%;
+  transform: rotate(-90deg);
+}
+.progress-ring circle {
+  fill: none;
+  stroke-width: 3;
+}
+.progress-ring .bg { stroke: rgba(255,255,255,0.06); }
+.progress-ring .fg { stroke: var(--green); stroke-linecap: round; transition: stroke-dashoffset 0.5s; }
+.progress-ring .percent {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%,-50%);
+  font-size: 9px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.6);
+}
+
+/* =================== */
+/* SETTINGS            */
+/* =================== */
+.settings-header {
+  margin-bottom: 36px;
+}
+.settings-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 38px;
+  margin-bottom: 6px;
+}
+.settings-header p {
+  color: rgba(255,255,255,0.5);
+  font-size: 13px;
+}
+.settings-tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 36px;
+  background: rgba(255,255,255,0.03);
+  padding: 4px;
+  border-radius: 8px;
+  width: fit-content;
+}
+.settings-tab {
+  padding: 10px 22px;
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'DM Sans', sans-serif;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.settings-tab:hover {
+  color: var(--white);
+}
+.settings-tab.active {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 2px 10px rgba(232,32,12,0.3);
+}
+.settings-panel {
+  display: none;
+}
+.settings-panel.active {
+  display: block;
+  animation: sectionFadeIn 0.3s ease forwards;
+}
+.settings-group {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.05);
+  border-radius: 10px;
+  padding: 30px;
+  margin-bottom: 24px;
+}
+.settings-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.settings-row:last-child { border-bottom: none; }
+.settings-row-info h5 {
+  font-size: 14px;
+  margin-bottom: 3px;
+  font-weight: 600;
+}
+.settings-row-info p {
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+}
+.toggle-switch {
+  position: relative;
+  width: 46px; height: 24px;
+  cursor: pointer;
+}
+.toggle-switch input { display: none; }
+.toggle-slider {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(255,255,255,0.1);
+  border-radius: 24px;
+  transition: background 0.3s;
+}
+.toggle-slider::before {
+  content: '';
+  position: absolute;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--white);
+  left: 3px; top: 3px;
+  transition: transform 0.3s;
+}
+.toggle-switch input:checked + .toggle-slider {
+  background: var(--red);
+}
+.toggle-switch input:checked + .toggle-slider::before {
+  transform: translateX(22px);
+}
+.settings-input {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  width: 260px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.settings-input:focus {
+  border-color: var(--red);
+}
+.settings-select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  width: 200px;
+  outline: none;
+  cursor: pointer;
+}
+.settings-select option {
+  background: var(--ink);
+}
+.btn-save {
+  padding: 12px 30px;
+  background: var(--red);
+  border: none;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-top: 10px;
+}
+.btn-save:hover {
+  background: #c91a0a;
+  box-shadow: 0 4px 15px rgba(232,32,12,0.35);
+}
+.btn-danger {
+  padding: 10px 22px;
+  border: 1px solid rgba(232,32,12,0.4);
+  background: transparent;
+  color: var(--red);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-danger:hover {
+  background: rgba(232,32,12,0.1);
+}
+
+/* Profile avatar section */
+.profile-avatar-section {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+.profile-avatar-large {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--red), var(--gold));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.profile-avatar-info h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+.profile-avatar-info span {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+}
+.profile-avatar-info .member-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 4px 12px;
+  background: rgba(212,160,23,0.15);
+  color: var(--gold);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  border-radius: 4px;
+}
+
+/* Animations */
+.fade-in { opacity: 0; transform: translateY(15px); animation: fadeIn 0.6s ease forwards; }
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+@keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: rgba(46,204,113,0.95);
+  color: var(--white);
+  padding: 14px 24px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  z-index: 9999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.22,1,0.36,1);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* Empty state */
+.empty-state {
+  text-align: center;
+  padding: 80px 20px;
+  color: rgba(255,255,255,0.3);
+}
+.empty-state .empty-icon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+.empty-state h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  margin-bottom: 8px;
+  color: rgba(255,255,255,0.5);
+}
+.empty-state p {
+  font-size: 13px;
+}
+
+/* Mobile */
+@media(max-width: 1000px) {
+  .sidebar { transform: translateX(-100%); transition: 0.3s; }
+  .main-content { margin-left: 0; width: 100%; }
+  .stats-grid, .articles-grid { grid-template-columns: 1fr 1fr; }
+  .feed-grid { grid-template-columns: 1fr; }
+  .feed-card-img { width: 160px; }
+}
+@media(max-width: 700px) {
+  body {
+    display: block;
+  }
+  .sidebar {
+    display: none;
+  }
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+    max-width: 100%;
+  }
+  .topbar {
+    height: auto;
+    min-height: 96px;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+  .topbar-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .logged-in-email {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .btn-outline {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 8px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .dashboard-body {
+    padding: 28px 20px 40px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .welcome-header {
+    margin-bottom: 28px;
+  }
+  .welcome-header h1 {
+    font-size: 34px;
+    line-height: 1.14;
+    max-width: 100%;
+  }
+  .welcome-header p {
+    font-size: 14px;
+    line-height: 1.45;
+  }
+  .stats-grid, .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .stats-grid {
+    margin-bottom: 34px;
+  }
+  .stat-card {
+    padding: 26px 24px;
+  }
+  .stat-value {
+    font-size: 38px;
+  }
+  .section-title {
+    font-size: 22px;
+    line-height: 1.2;
+    align-items: flex-start;
+  }
+  .section-title::after {
+    margin-top: 14px;
+    min-width: 28px;
+  }
+  .search-bar { display: none; }
+  .saved-header,
+  .feed-header,
+  .history-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .saved-header h1,
+  .feed-header h1,
+  .history-header h1,
+  .settings-header h1 {
+    font-size: 32px;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .saved-filters,
+  .feed-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 24px;
+  }
+  .filter-chip {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+    text-align: center;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.2;
+  }
+  .saved-item { flex-direction: column; }
+  .saved-item-img { width: 100%; min-height: 140px; }
+  .saved-item:hover,
+  .feed-card:hover,
+  .article-card:hover {
+    transform: none;
+  }
+  .saved-item-content .tag-row,
+  .feed-card-meta,
+  .history-item-content .history-meta {
+    flex-wrap: wrap;
+  }
+  .feed-sort {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .feed-sort select {
+    flex: 1;
+    min-width: 0;
+  }
+  .feed-card {
+    flex-direction: column;
+    gap: 0;
+  }
+  .feed-card-img {
+    width: 100%;
+    min-height: 160px;
+  }
+  .feed-card-body {
+    padding: 20px;
+  }
+  .history-timeline {
+    padding-left: 24px;
+  }
+  .history-timeline::before {
+    left: 8px;
+  }
+  .history-day-label::before {
+    left: -21px;
+  }
+  .history-item {
+    align-items: flex-start;
+    padding: 14px;
+  }
+  .history-item-thumb {
+    width: 54px;
+    height: 54px;
+  }
+  .progress-ring {
+    width: 34px;
+    height: 34px;
+  }
+  .settings-group {
+    padding: 22px;
+  }
+  .profile-avatar-section {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .settings-input { width: 100%; }
+  .settings-row { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .toast {
+    right: 16px;
+    left: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+@media(max-width: 390px) {
+  .topbar {
+    padding: 16px 14px;
+  }
+  .dashboard-body {
+    padding: 24px 14px 36px;
+  }
+  .welcome-header h1 {
+    font-size: 30px;
+  }
+  .topbar-actions {
+    gap: 10px;
+  }
+  .btn-outline {
+    font-size: 10px;
+    letter-spacing: 0.8px;
+  }
+  .saved-filters,
+  .feed-categories {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <a href="index.html" class="brand" style="display:inline-block;"><img src="images/stacklylogo-dark.webp" alt="Stackly" style="height:80px; display:block;"></a>
+  <nav class="nav-menu">
+    <a data-section="overview" class="nav-link active"><span class="nav-icon">⊞</span> Overview</a>
+    <a data-section="saved" class="nav-link"><span class="nav-icon">🔖</span> Saved Articles</a>
+    <a data-section="feed" class="nav-link"><span class="nav-icon">📰</span> My Feed</a>
+    <a data-section="history" class="nav-link"><span class="nav-icon">🕒</span> Reading History</a>
+    <a data-section="settings" class="nav-link"><span class="nav-icon">⚙️</span> Settings</a>
+  </nav>
+  <div class="sidebar-signout">
+    <a href="login.html" class="signout-link">Sign Out</a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="search-bar">
+      <span>🔍</span>
+      <input type="text" placeholder="Search your feed, saved items..." id="globalSearch" oninput="handleSearch(this.value)"/>
+    </div>
+    <div class="topbar-actions">
+      <a href="index.html" class="btn-outline">Back to News</a>
+      <div class="logged-in-email" id="loggedInEmail">Signed in</div>
+    </div>
+  </header>
+
+  <!-- DASHBOARD BODY -->
+  <div class="dashboard-body">
+
+    <!-- ====== OVERVIEW SECTION ====== -->
+    <div class="dashboard-section active" id="section-overview">
+      <div class="welcome-header fade-in">
+        <h1 id="welcomeBack">Welcome back.</h1>
+        <p id="welcomeSubtitle">Here is your personalized summary and latest recommendations for today.</p>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card fade-in delay-1">
+          <div class="stat-title" id="statTitle1">Articles Read This Week</div>
+          <div class="stat-value" id="statValue1">24</div>
+        </div>
+        <div class="stat-card fade-in delay-2">
+          <div class="stat-title" id="statTitle2">Time Spent Reading</div>
+          <div class="stat-value" id="statValue2">3h 45m</div>
+        </div>
+        <div class="stat-card fade-in delay-3">
+          <div class="stat-title" id="statTitle3">Saved Items</div>
+          <div class="stat-value" id="statValue3">12</div>
+        </div>
+      </div>
+
+      <h3 class="section-title fade-in delay-2" id="overviewContentTitle">Recommended For You</h3>
+      <div class="articles-grid" id="overviewCards">
+        <div class="article-card fade-in delay-3">
+          <div class="article-thumb">
+            <img src="images/05.webp" onerror="this.src='images/01.webp'" alt="Article"/>
+            <div class="article-tag">Technology</div>
+          </div>
+          <div class="article-info">
+            <h4>The Next Era of Computing Interfaces</h4>
+            <p>How neural links and augmented reality will replace the smartphone within the next decade.</p>
+          </div>
+        </div>
+        
+        <div class="article-card fade-in delay-3">
+          <div class="article-thumb">
+            <img src="images/07.webp" onerror="this.src='images/03.webp'" alt="Article"/>
+            <div class="article-tag">Economy</div>
+          </div>
+          <div class="article-info">
+            <h4>Global Markets Shift Towards Sustainable Assets</h4>
+            <p>Trillions of dollars are moving away from fossil fuels in the largest capital reallocation in history.</p>
+          </div>
+        </div>
+        
+        <div class="article-card fade-in delay-3">
+          <div class="article-thumb">
+            <img src="images/11.webp" onerror="this.src='images/09.webp'" alt="Article"/>
+            <div class="article-tag">Science</div>
+          </div>
+          <div class="article-info">
+            <h4>Breakthrough in Clean Energy Storage</h4>
+            <p>Researchers develop a new solid-state battery that charges in minutes and lasts for decades.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ====== SAVED ARTICLES SECTION ====== -->
+    <div class="dashboard-section" id="section-saved">
+      <div class="saved-header">
+        <h1 id="savedSectionTitle">Saved Articles</h1>
+        <span class="saved-count" id="savedCount">12 SAVED</span>
+      </div>
+
+      <div class="saved-filters">
+        <button class="filter-chip active" onclick="filterSaved('all', this)">All</button>
+        <button class="filter-chip" onclick="filterSaved('technology', this)">Technology</button>
+        <button class="filter-chip" onclick="filterSaved('science', this)">Science</button>
+        <button class="filter-chip" onclick="filterSaved('economy', this)">Economy</button>
+        <button class="filter-chip" onclick="filterSaved('politics', this)">Politics</button>
+        <button class="filter-chip" onclick="filterSaved('health', this)">Health</button>
+      </div>
+
+      <div class="saved-list" id="savedList">
+        <!-- Saved items rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ====== MY FEED SECTION ====== -->
+    <div class="dashboard-section" id="section-feed">
+      <div class="feed-header">
+        <div>
+          <h1 id="feedSectionTitle">My Feed</h1>
+          <p id="feedSectionSubtitle">Curated stories based on your interests and reading habits</p>
+        </div>
+        <div class="feed-sort">
+          <label>Sort by:</label>
+          <select id="feedSort" onchange="sortFeed(this.value)">
+            <option value="latest">Latest</option>
+            <option value="popular">Most Popular</option>
+            <option value="trending">Trending</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="feed-categories">
+        <button class="filter-chip active" onclick="filterFeed('all', this)">All Topics</button>
+        <button class="filter-chip" onclick="filterFeed('technology', this)">Technology</button>
+        <button class="filter-chip" onclick="filterFeed('science', this)">Science</button>
+        <button class="filter-chip" onclick="filterFeed('world', this)">World</button>
+        <button class="filter-chip" onclick="filterFeed('business', this)">Business</button>
+        <button class="filter-chip" onclick="filterFeed('culture', this)">Culture</button>
+      </div>
+
+      <div class="feed-grid" id="feedGrid">
+        <!-- Feed items rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ====== READING HISTORY SECTION ====== -->
+    <div class="dashboard-section" id="section-history">
+      <div class="history-header">
+        <h1 id="historySectionTitle">Reading History</h1>
+        <button class="clear-history-btn" onclick="clearHistory()">Clear History</button>
+      </div>
+
+      <div class="history-timeline" id="historyTimeline">
+        <!-- History items rendered by JS -->
+      </div>
+    </div>
+
+    <!-- ====== SETTINGS SECTION ====== -->
+    <div class="dashboard-section" id="section-settings">
+      <div class="settings-header">
+        <h1>Settings</h1>
+        <p id="settingsSectionSubtitle">Manage your account preferences and personalization</p>
+      </div>
+
+      <div class="settings-tabs">
+        <button class="settings-tab active" onclick="switchSettingsTab('profile', this)">Profile</button>
+      </div>
+
+      <!-- Profile Settings -->
+      <div class="settings-panel active" id="settings-profile">
+        <div class="settings-group">
+          <div class="profile-avatar-section">
+            <div class="profile-avatar-large">JD</div>
+            <div class="profile-avatar-info">
+              <h3>John Doe</h3>
+              <span>john.doe@email.com</span>
+              <div class="member-badge">★ Premium Member</div>
+            </div>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Display Name</h5>
+              <p>Your publicly visible name</p>
+            </div>
+            <input type="text" class="settings-input" value="John Doe" />
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Email Address</h5>
+              <p>Used for notifications and account recovery</p>
+            </div>
+            <input type="email" class="settings-input" value="john.doe@email.com" />
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Bio</h5>
+              <p>A brief description about yourself</p>
+            </div>
+            <input type="text" class="settings-input" value="News enthusiast & tech lover" />
+          </div>
+        </div>
+        <button class="btn-save" onclick="showToast('Profile saved successfully!')">Save Changes</button>
+      </div>
+
+      <!-- Notifications Settings -->
+      <div class="settings-panel" id="settings-notifications">
+        <div class="settings-group">
+          <div class="settings-group-title">Email Notifications</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Daily Digest</h5>
+              <p>Receive a daily summary of top stories</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Breaking News Alerts</h5>
+              <p>Instant notifications for major breaking stories</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Weekly Recap</h5>
+              <p>A curated weekly summary sent every Sunday</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Saved Article Reminders</h5>
+              <p>Reminders to read your bookmarked articles</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">Push Notifications</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Browser Notifications</h5>
+              <p>Show notifications in your browser</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Comment Replies</h5>
+              <p>Get notified when someone replies to your comment</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <button class="btn-save" onclick="showToast('Notification preferences saved!')">Save Preferences</button>
+      </div>
+
+      <!-- Appearance Settings -->
+      <div class="settings-panel" id="settings-appearance">
+        <div class="settings-group">
+          <div class="settings-group-title">Display</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Theme</h5>
+              <p>Choose your preferred visual theme</p>
+            </div>
+            <select class="settings-select">
+              <option>Dark (Default)</option>
+              <option>Light</option>
+              <option>Auto (System)</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Font Size</h5>
+              <p>Adjust the text size across all articles</p>
+            </div>
+            <select class="settings-select">
+              <option>Small</option>
+              <option selected>Medium (Default)</option>
+              <option>Large</option>
+              <option>Extra Large</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Compact Mode</h5>
+              <p>Show more content with less spacing</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">Reading Experience</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Auto-Play Media</h5>
+              <p>Automatically play videos in articles</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Show Article Thumbnails</h5>
+              <p>Display images in article listings</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <button class="btn-save" onclick="showToast('Appearance settings saved!')">Save Appearance</button>
+      </div>
+
+      <!-- Privacy Settings -->
+      <div class="settings-panel" id="settings-privacy">
+        <div class="settings-group">
+          <div class="settings-group-title">Data & Privacy</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Reading History Tracking</h5>
+              <p>Allow us to track your reading history for better recommendations</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Personalized Recommendations</h5>
+              <p>Use your activity data to tailor article suggestions</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" checked />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Analytics Cookies</h5>
+              <p>Allow analytics cookies for improving our service</p>
+            </div>
+            <label class="toggle-switch">
+              <input type="checkbox" />
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="settings-group-title">Account Actions</div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Export My Data</h5>
+              <p>Download a copy of all your data</p>
+            </div>
+            <button class="btn-outline" onclick="showToast('Export started. You\'ll receive an email shortly.')">Export Data</button>
+          </div>
+          <div class="settings-row">
+            <div class="settings-row-info">
+              <h5>Delete Account</h5>
+              <p>Permanently remove your account and all data</p>
+            </div>
+            <button class="btn-danger" onclick="if(confirm('Are you sure? This action cannot be undone.')) showToast('Account deletion requested.')">Delete Account</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ========== DATA ==========
+const savedArticles = [
+  { id: 1, title: "The Next Era of Computing Interfaces", desc: "How neural links and augmented reality will replace the smartphone within the next decade.", category: "technology", date: "Jun 8, 2026", img: "images/05.webp", fallback: "images/01.webp" },
+  { id: 2, title: "Global Markets Shift Towards Sustainable Assets", desc: "Trillions of dollars are moving away from fossil fuels in the largest capital reallocation in history.", category: "economy", date: "Jun 7, 2026", img: "images/07.webp", fallback: "images/03.webp" },
+  { id: 3, title: "Breakthrough in Clean Energy Storage", desc: "Researchers develop a new solid-state battery that charges in minutes and lasts for decades.", category: "science", date: "Jun 7, 2026", img: "images/11.webp", fallback: "images/09.webp" },
+  { id: 4, title: "AI Regulation: Europe's Bold New Framework", desc: "The European Union unveils comprehensive AI governance rules that could reshape the global tech landscape.", category: "politics", date: "Jun 6, 2026", img: "images/32.webp", fallback: "images/02.webp" },
+  { id: 5, title: "The Future of Personalized Medicine", desc: "Gene therapy advances bring tailored treatments closer to reality for millions of patients worldwide.", category: "health", date: "Jun 6, 2026", img: "images/38.webp", fallback: "images/04.webp" },
+  { id: 6, title: "Quantum Computing Reaches Practical Milestone", desc: "New error-correction techniques allow quantum processors to solve real-world optimization problems.", category: "technology", date: "Jun 5, 2026", img: "images/40.webp", fallback: "images/06.webp" },
+  { id: 7, title: "Ocean Cleanup Project Surpasses Expectations", desc: "Over 200 tons of plastic removed from the Great Pacific Garbage Patch in record time.", category: "science", date: "Jun 5, 2026", img: "images/36.webp", fallback: "images/08.webp" },
+  { id: 8, title: "Central Banks Eye Digital Currencies", desc: "More than 100 countries are now actively exploring or piloting CBDCs.", category: "economy", date: "Jun 4, 2026", img: "images/34.webp", fallback: "images/10.webp" },
+  { id: 9, title: "Space Tourism Opens to Regular Travelers", desc: "New affordable orbital packages are making space accessible beyond billionaires.", category: "technology", date: "Jun 4, 2026", img: "images/60.webp", fallback: "images/12.webp" },
+  { id: 10, title: "Mental Health Crisis Demands New Approaches", desc: "Innovative digital therapies show promising results in combating widespread anxiety and depression.", category: "health", date: "Jun 3, 2026", img: "images/62.webp", fallback: "images/13.webp" },
+  { id: 11, title: "Global Summit on Climate Action Convenes", desc: "World leaders gather to set binding targets for carbon neutrality by 2040.", category: "politics", date: "Jun 3, 2026", img: "images/53.webp", fallback: "images/01.webp" },
+  { id: 12, title: "CRISPR 3.0: Editing Genes with Precision", desc: "Third-generation gene editing tools dramatically reduce off-target effects.", category: "science", date: "Jun 2, 2026", img: "images/65.webp", fallback: "images/03.webp" },
+];
+
+const feedArticles = [
+  { id: 1, title: "How AI is Transforming Investigative Journalism", desc: "Machine learning tools help reporters uncover stories hidden in mountains of data, from financial fraud to environmental violations.", source: "TechPulse", time: "2 hours ago", category: "technology", img: "images/40.webp", fallback: "images/01.webp" },
+  { id: 2, title: "The Geopolitics of Rare Earth Minerals", desc: "As the world shifts to green energy, control of critical mineral supplies becomes the new oil race.", source: "WorldView", time: "4 hours ago", category: "world", img: "images/34.webp", fallback: "images/02.webp" },
+  { id: 3, title: "Startup Ecosystem Booms in Southeast Asia", desc: "Vietnam, Indonesia, and the Philippines emerge as new hotbeds of innovation with record venture capital investment.", source: "BizInsider", time: "5 hours ago", category: "business", img: "images/32.webp", fallback: "images/03.webp" },
+  { id: 4, title: "The Renaissance of Analog Photography", desc: "Film cameras and darkrooms are making a surprising comeback among Gen Z creators seeking authenticity.", source: "CultureBeat", time: "6 hours ago", category: "culture", img: "images/36.webp", fallback: "images/04.webp" },
+  { id: 5, title: "New Telescope Captures Images of Distant Exoplanets", desc: "Scientists release stunning photographs of potentially habitable worlds orbiting nearby stars.", source: "ScienceDaily", time: "8 hours ago", category: "science", img: "images/38.webp", fallback: "images/05.webp" },
+  { id: 6, title: "The Quiet Revolution in Plant-Based Proteins", desc: "Second-generation meat alternatives are winning over skeptics with improved taste and texture.", source: "FoodTech", time: "10 hours ago", category: "technology", img: "images/60.webp", fallback: "images/06.webp" },
+  { id: 7, title: "Arctic Ice Melt Reveals Ancient Viking Settlements", desc: "Climate change uncovers remarkably preserved archaeological sites that rewrite Norse history.", source: "WorldView", time: "12 hours ago", category: "world", img: "images/62.webp", fallback: "images/07.webp" },
+  { id: 8, title: "Remote Work Reshapes Commercial Real Estate", desc: "Major cities adapt to permanently reduced office demand with creative mixed-use developments.", source: "BizInsider", time: "14 hours ago", category: "business", img: "images/53.webp", fallback: "images/08.webp" },
+];
+
+const historyData = [
+  {
+    label: "Today",
+    items: [
+      { title: "The Next Era of Computing Interfaces", source: "TechPulse", readTime: "8 min", progress: 100, img: "images/05.webp", fallback: "images/01.webp" },
+      { title: "Global Markets Shift Towards Sustainable Assets", source: "FinanceWatch", readTime: "12 min", progress: 100, img: "images/07.webp", fallback: "images/03.webp" },
+      { title: "How AI is Transforming Investigative Journalism", source: "TechPulse", readTime: "6 min", progress: 72, img: "images/40.webp", fallback: "images/01.webp" },
+    ]
+  },
+  {
+    label: "Yesterday",
+    items: [
+      { title: "Breakthrough in Clean Energy Storage", source: "ScienceDaily", readTime: "10 min", progress: 100, img: "images/11.webp", fallback: "images/09.webp" },
+      { title: "AI Regulation: Europe's Bold New Framework", source: "PolicyBrief", readTime: "15 min", progress: 100, img: "images/32.webp", fallback: "images/02.webp" },
+      { title: "The Geopolitics of Rare Earth Minerals", source: "WorldView", readTime: "9 min", progress: 45, img: "images/34.webp", fallback: "images/02.webp" },
+      { title: "Startup Ecosystem Booms in Southeast Asia", source: "BizInsider", readTime: "7 min", progress: 100, img: "images/32.webp", fallback: "images/03.webp" },
+    ]
+  },
+  {
+    label: "June 6, 2026",
+    items: [
+      { title: "Quantum Computing Reaches Practical Milestone", source: "TechPulse", readTime: "11 min", progress: 100, img: "images/40.webp", fallback: "images/06.webp" },
+      { title: "The Future of Personalized Medicine", source: "HealthLine", readTime: "14 min", progress: 88, img: "images/38.webp", fallback: "images/04.webp" },
+      { title: "Ocean Cleanup Project Surpasses Expectations", source: "EcoNews", readTime: "6 min", progress: 100, img: "images/36.webp", fallback: "images/08.webp" },
+    ]
+  },
+  {
+    label: "June 5, 2026",
+    items: [
+      { title: "Central Banks Eye Digital Currencies", source: "FinanceWatch", readTime: "13 min", progress: 100, img: "images/34.webp", fallback: "images/10.webp" },
+      { title: "Space Tourism Opens to Regular Travelers", source: "SpaceReport", readTime: "8 min", progress: 60, img: "images/60.webp", fallback: "images/12.webp" },
+    ]
+  }
+];
+
+const journalistOverviewCards = [
+  { title: "Election Data Brief Needs Final Review", desc: "Fact-check turnout figures, verify district quotes, and send the brief to copy desk before the evening slot.", category: "Assignment", img: "images/32.webp", fallback: "images/02.webp" },
+  { title: "Climate Investigation Source Pack", desc: "Three new documents and two interview transcripts are ready for the environmental accountability package.", category: "Investigation", img: "images/53.webp", fallback: "images/08.webp" },
+  { title: "Breaking Desk: Energy Storage Launch", desc: "Prepare a 350-word update, image caption, and source notes for the clean-energy product announcement.", category: "Breaking", img: "images/11.webp", fallback: "images/09.webp" },
+  { title: "Audience Questions From Tech Livestream", desc: "Review reader questions, identify follow-up angles, and add the best prompts to tomorrow's tech notebook.", category: "Engagement", img: "images/40.webp", fallback: "images/06.webp" },
+  { title: "Weekend Feature Pitch Board", desc: "Editors are looking for sharper culture, health, and economy pitches with local reporting hooks.", category: "Pitch", img: "images/36.webp", fallback: "images/04.webp" },
+  { title: "Copy Desk Notes On Policy Explainer", desc: "Clarify the second paragraph, tighten headline options, and add two source links before publication.", category: "Edit Notes", img: "images/34.webp", fallback: "images/10.webp" },
+];
+
+const journalistSavedArticles = [
+  { id: 1, title: "Draft: AI Tools Transform Local Investigations", desc: "A 900-word analysis draft with pending source confirmation and editor notes.", category: "technology", date: "Due Jun 9, 2026", img: "images/40.webp", fallback: "images/01.webp" },
+  { id: 2, title: "Assignment: Central Bank Digital Currency Brief", desc: "Prepare market context, expert quotes, and three chart callouts for the business desk.", category: "economy", date: "Due Jun 10, 2026", img: "images/34.webp", fallback: "images/10.webp" },
+  { id: 3, title: "Source File: Clean Energy Storage Lab", desc: "Interview transcript, research links, and image notes for the science feature.", category: "science", date: "Updated Jun 9, 2026", img: "images/11.webp", fallback: "images/09.webp" },
+  { id: 4, title: "Pitch: Europe's AI Governance Vote", desc: "Proposed policy explainer with timeline, stakeholders, and newsroom approval notes.", category: "politics", date: "Submitted Jun 8, 2026", img: "images/32.webp", fallback: "images/02.webp" },
+  { id: 5, title: "Interview Prep: Personalized Medicine", desc: "Questions, background reading, and a quick fact sheet for the health desk conversation.", category: "health", date: "Booked Jun 11, 2026", img: "images/38.webp", fallback: "images/04.webp" },
+  { id: 6, title: "Draft: Quantum Computing Milestone", desc: "Technical explainer draft awaiting diagrams and one external expert comment.", category: "technology", date: "Due Jun 12, 2026", img: "images/40.webp", fallback: "images/06.webp" },
+  { id: 7, title: "Source File: Ocean Cleanup Progress", desc: "Field photos, nonprofit response, and verification checklist for environment coverage.", category: "science", date: "Updated Jun 7, 2026", img: "images/36.webp", fallback: "images/08.webp" },
+  { id: 8, title: "Assignment: Sustainable Asset Flows", desc: "Business desk request for a short market analysis with two institutional investor quotes.", category: "economy", date: "Due Jun 9, 2026", img: "images/07.webp", fallback: "images/03.webp" },
+  { id: 9, title: "Pitch: Affordable Space Tourism", desc: "A service-style feature idea focused on safety, pricing, and consumer protection angles.", category: "technology", date: "Submitted Jun 6, 2026", img: "images/60.webp", fallback: "images/12.webp" },
+  { id: 10, title: "Interview Prep: Digital Therapy Startups", desc: "Clinical claims checklist and background research for a mental-health innovation piece.", category: "health", date: "Booked Jun 13, 2026", img: "images/62.webp", fallback: "images/13.webp" },
+  { id: 11, title: "Assignment: Climate Summit Targets", desc: "Summarize binding commitments and collect reactions from policy analysts.", category: "politics", date: "Due Jun 10, 2026", img: "images/53.webp", fallback: "images/01.webp" },
+  { id: 12, title: "Source File: CRISPR 3.0 Safety Claims", desc: "Research papers, expert contacts, and fact-check notes for gene-editing coverage.", category: "science", date: "Updated Jun 8, 2026", img: "images/65.webp", fallback: "images/03.webp" },
+];
+
+const journalistFeedArticles = [
+  { id: 1, title: "Morning Newsroom Rundown: Five Stories To Watch", desc: "Editors flag the strongest breaking, policy, science, business, and culture angles for today's publishing window.", source: "Editor Desk", time: "18 min ago", category: "world", img: "images/53.webp", fallback: "images/01.webp" },
+  { id: 2, title: "Data Team Shares New Election Dashboard", desc: "County-level turnout, demographic shifts, and export-ready charts are available for reporters on deadline.", source: "Data Desk", time: "42 min ago", category: "technology", img: "images/32.webp", fallback: "images/02.webp" },
+  { id: 3, title: "Copy Desk Needs Stronger Headlines", desc: "Three published explainers need alternate headlines and tighter decks for social distribution.", source: "Copy Desk", time: "1 hour ago", category: "culture", img: "images/36.webp", fallback: "images/04.webp" },
+  { id: 4, title: "Business Desk Requests Market Context", desc: "Add bond-market reaction and analyst comments to the sustainable assets follow-up by 4 PM.", source: "Business Desk", time: "2 hours ago", category: "business", img: "images/07.webp", fallback: "images/03.webp" },
+  { id: 5, title: "Science Desk Opens Expert Call List", desc: "Use the vetted contacts list for clean energy, CRISPR, and astronomy stories this week.", source: "Science Desk", time: "3 hours ago", category: "science", img: "images/11.webp", fallback: "images/09.webp" },
+  { id: 6, title: "Audience Team Flags Follow-Up Questions", desc: "Reader responses point to explainers needed on AI policy, climate targets, and digital health privacy.", source: "Audience Team", time: "4 hours ago", category: "technology", img: "images/40.webp", fallback: "images/06.webp" },
+  { id: 7, title: "Photo Desk Adds Field Images", desc: "New verified images are ready for environment, city planning, and healthcare packages.", source: "Photo Desk", time: "5 hours ago", category: "world", img: "images/62.webp", fallback: "images/07.webp" },
+  { id: 8, title: "Weekend Feature Slots Are Open", desc: "Editors are prioritizing reported culture pieces with strong characters and original visuals.", source: "Features Desk", time: "6 hours ago", category: "culture", img: "images/38.webp", fallback: "images/05.webp" },
+];
+
+const journalistHistoryData = [
+  {
+    label: "Today",
+    items: [
+      { title: "Updated draft: AI Tools Transform Local Investigations", source: "Draft Desk", readTime: "14 min", progress: 82, img: "images/40.webp", fallback: "images/01.webp" },
+      { title: "Reviewed source pack: Climate Summit Targets", source: "Policy Desk", readTime: "9 min", progress: 100, img: "images/53.webp", fallback: "images/01.webp" },
+      { title: "Filed notes: Clean Energy Storage Lab", source: "Science Desk", readTime: "11 min", progress: 76, img: "images/11.webp", fallback: "images/09.webp" },
+    ]
+  },
+  {
+    label: "Yesterday",
+    items: [
+      { title: "Edited brief: Sustainable Asset Flows", source: "Business Desk", readTime: "13 min", progress: 100, img: "images/07.webp", fallback: "images/03.webp" },
+      { title: "Submitted pitch: Europe's AI Governance Vote", source: "Politics Desk", readTime: "7 min", progress: 100, img: "images/32.webp", fallback: "images/02.webp" },
+      { title: "Checked transcript: Personalized Medicine", source: "Health Desk", readTime: "10 min", progress: 64, img: "images/38.webp", fallback: "images/04.webp" },
+    ]
+  },
+  {
+    label: "June 7, 2026",
+    items: [
+      { title: "Built source file: Ocean Cleanup Progress", source: "Environment Desk", readTime: "8 min", progress: 100, img: "images/36.webp", fallback: "images/08.webp" },
+      { title: "Revised explainer: Quantum Computing Milestone", source: "Tech Desk", readTime: "12 min", progress: 88, img: "images/40.webp", fallback: "images/06.webp" },
+    ]
+  }
+];
+
+function renderOverviewCards(cards) {
+  const grid = document.getElementById('overviewCards');
+  if (!grid) return;
+
+  grid.innerHTML = cards.map((article, i) => `
+    <div class="article-card fade-in delay-3" style="animation-delay: ${0.18 + (i * 0.04)}s">
+      <div class="article-thumb">
+        <img src="${article.img}" onerror="this.src='${article.fallback}'" alt="${article.title}"/>
+        <div class="article-tag">${article.category}</div>
+      </div>
+      <div class="article-info">
+        <h4>${article.title}</h4>
+        <p>${article.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function replaceCollection(target, source) {
+  target.length = 0;
+  source.forEach(item => target.push(item));
+}
+
+function applyDashboardRole() {
+  const role = localStorage.getItem('stackly_role') || 'reader';
+  if (role !== 'journalist') return 'reader';
+
+  document.body.dataset.role = 'journalist';
+  document.getElementById('welcomeSubtitle').textContent = 'Your newsroom queue, drafts, assignments, and editorial updates are ready.';
+  document.getElementById('statTitle1').textContent = 'Active Assignments';
+  document.getElementById('statValue1').textContent = '8';
+  document.getElementById('statTitle2').textContent = 'Drafts In Progress';
+  document.getElementById('statValue2').textContent = '5';
+  document.getElementById('statTitle3').textContent = 'Stories Published';
+  document.getElementById('statValue3').textContent = '18';
+  document.getElementById('overviewContentTitle').textContent = 'Newsroom Content';
+  document.getElementById('savedSectionTitle').textContent = 'Assignments & Drafts';
+  document.getElementById('feedSectionTitle').textContent = 'Newsroom Feed';
+  document.getElementById('feedSectionSubtitle').textContent = 'Editorial updates, desk requests, source files, and publishing priorities';
+  document.getElementById('historySectionTitle').textContent = 'Recent Activity';
+  document.getElementById('settingsSectionSubtitle').textContent = 'Manage your journalist profile and newsroom preferences';
+
+  const search = document.getElementById('globalSearch');
+  if (search) search.placeholder = 'Search assignments, drafts, sources...';
+
+  const labelText = {
+    overview: 'Overview',
+    saved: 'Assignments & Drafts',
+    feed: 'Newsroom Feed',
+    history: 'Recent Activity',
+  };
+  document.querySelectorAll('.nav-link[data-section]').forEach(link => {
+    const section = link.dataset.section;
+    if (labelText[section]) {
+      link.childNodes[link.childNodes.length - 1].textContent = ' ' + labelText[section];
+    }
+  });
+
+  replaceCollection(savedArticles, journalistSavedArticles);
+  replaceCollection(feedArticles, journalistFeedArticles);
+  replaceCollection(historyData, journalistHistoryData);
+  renderOverviewCards(journalistOverviewCards);
+  return 'journalist';
+}
+
+// ========== NAVIGATION ==========
+function switchSection(sectionId) {
+  // Update nav links
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.classList.remove('active');
+    if (link.dataset.section === sectionId) {
+      link.classList.add('active');
+    }
+  });
+
+  // Update sections
+  document.querySelectorAll('.dashboard-section').forEach(section => {
+    section.classList.remove('active');
+  });
+  const target = document.getElementById('section-' + sectionId);
+  if (target) {
+    // Force re-animation
+    target.style.animation = 'none';
+    target.offsetHeight; // trigger reflow
+    target.style.animation = '';
+    target.classList.add('active');
+  }
+}
+
+// Attach click listeners to nav links
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const section = this.dataset.section;
+    if (section) switchSection(section);
+  });
+});
+
+// ========== SAVED ARTICLES ==========
+let currentSavedFilter = 'all';
+
+function renderSavedArticles(filter = 'all') {
+  const list = document.getElementById('savedList');
+  const filtered = filter === 'all' ? savedArticles : savedArticles.filter(a => a.category === filter);
+  
+  document.getElementById('savedCount').textContent = filtered.length + ' SAVED';
+
+  if (filtered.length === 0) {
+    list.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🔖</div>
+        <h3>No articles found</h3>
+        <p>No saved articles match this category filter.</p>
+      </div>`;
+    return;
+  }
+
+  list.innerHTML = filtered.map((article, i) => `
+    <div class="saved-item" style="animation: sectionFadeIn 0.4s ease ${i * 0.06}s both;" data-id="${article.id}">
+      <div class="saved-item-img">
+        <img src="${article.img}" onerror="this.src='${article.fallback}'" alt="${article.title}" />
+      </div>
+      <div class="saved-item-content">
+        <div class="tag-row">
+          <span class="mini-tag">${article.category}</span>
+          <span class="date-text">${article.date}</span>
+        </div>
+        <h4>${article.title}</h4>
+        <p>${article.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterSaved(category, btn) {
+  currentSavedFilter = category;
+  document.querySelectorAll('#section-saved .filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderSavedArticles(category);
+}
+
+function removeSaved(id) {
+  const idx = savedArticles.findIndex(a => a.id === id);
+  if (idx > -1) {
+    const name = savedArticles[idx].title;
+    savedArticles.splice(idx, 1);
+    renderSavedArticles(currentSavedFilter);
+    showToast('Removed: "' + name.substring(0, 30) + '..."');
+  }
+}
+
+// ========== MY FEED ==========
+let currentFeedFilter = 'all';
+
+function renderFeed(filter = 'all') {
+  const grid = document.getElementById('feedGrid');
+  const filtered = filter === 'all' ? feedArticles : feedArticles.filter(a => a.category === filter);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `
+      <div class="empty-state" style="grid-column: 1/-1;">
+        <div class="empty-icon">📰</div>
+        <h3>No stories found</h3>
+        <p>No feed articles match this category.</p>
+      </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map((article, i) => `
+    <div class="feed-card" style="animation: sectionFadeIn 0.4s ease ${i * 0.08}s both;">
+      <div class="feed-card-img">
+        <img src="${article.img}" onerror="this.src='${article.fallback}'" alt="${article.title}" />
+      </div>
+      <div class="feed-card-body">
+        <div class="feed-card-meta">
+          <span class="source">${article.source}</span>
+          <span class="dot"></span>
+          <span class="time">${article.time}</span>
+        </div>
+        <h4>${article.title}</h4>
+        <p>${article.desc}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterFeed(category, btn) {
+  currentFeedFilter = category;
+  document.querySelectorAll('#section-feed .filter-chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderFeed(category);
+}
+
+function sortFeed(value) {
+  // Simulate sort by shuffling order
+  if (value === 'popular') {
+    feedArticles.sort((a, b) => b.title.length - a.title.length);
+  } else if (value === 'trending') {
+    feedArticles.sort((a, b) => a.title.length - b.title.length);
+  } else {
+    feedArticles.sort((a, b) => a.id - b.id);
+  }
+  renderFeed(currentFeedFilter);
+}
+
+// ========== READING HISTORY ==========
+function renderHistory() {
+  const timeline = document.getElementById('historyTimeline');
+  const circumference = 2 * Math.PI * 16;
+
+  timeline.innerHTML = historyData.map((day, di) => `
+    <div class="history-day" style="animation: sectionFadeIn 0.5s ease ${di * 0.1}s both;">
+      <div class="history-day-label">${day.label}</div>
+      <div class="history-items">
+        ${day.items.map((item, ii) => `
+          <div class="history-item" style="animation: sectionFadeIn 0.3s ease ${(di * 0.1) + (ii * 0.05)}s both;">
+            <div class="history-item-thumb">
+              <img src="${item.img}" onerror="this.src='${item.fallback}'" alt="${item.title}" />
+            </div>
+            <div class="history-item-content">
+              <h5>${item.title}</h5>
+              <div class="history-meta">
+                <span>${item.source}</span>
+                <span>·</span>
+                <span class="read-time">${item.readTime} read</span>
+              </div>
+            </div>
+            <div class="progress-ring">
+              <svg viewBox="0 0 36 36">
+                <circle class="bg" cx="18" cy="18" r="16"/>
+                <circle class="fg" cx="18" cy="18" r="16"
+                  stroke-dasharray="${circumference}"
+                  stroke-dashoffset="${circumference - (circumference * item.progress / 100)}"
+                  style="stroke: ${item.progress === 100 ? 'var(--green)' : 'var(--gold)'}"
+                />
+              </svg>
+              <span class="percent">${item.progress}%</span>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function clearHistory() {
+  if (confirm('Are you sure you want to clear your reading history?')) {
+    historyData.length = 0;
+    const timeline = document.getElementById('historyTimeline');
+    timeline.innerHTML = `
+      <div class="empty-state">
+        <div class="empty-icon">🕒</div>
+        <h3>History Cleared</h3>
+        <p>Your reading history has been cleared.</p>
+      </div>`;
+    showToast('Reading history cleared');
+  }
+}
+
+// ========== SETTINGS TABS ==========
+function goTo404() {
+  window.location.href = '404.html';
+}
+
+document.querySelectorAll('#section-settings button').forEach((btn) => {
+  btn.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    goTo404();
+  }, true);
+});
+
+function switchSettingsTab(tabId, btn) {
+  document.querySelectorAll('.settings-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('settings-' + tabId);
+  if (panel) panel.classList.add('active');
+}
+
+// ========== TOAST ==========
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+// ========== SEARCH ==========
+function handleSearch(query) {
+  // Only search within the active section
+  const q = query.toLowerCase().trim();
+  if (!q) {
+    // Reset to show all
+    renderSavedArticles(currentSavedFilter);
+    renderFeed(currentFeedFilter);
+    return;
+  }
+  // If in saved section
+  const savedSection = document.getElementById('section-saved');
+  if (savedSection.classList.contains('active')) {
+    const filtered = savedArticles.filter(a =>
+      a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q) || a.category.toLowerCase().includes(q)
+    );
+    const list = document.getElementById('savedList');
+    document.getElementById('savedCount').textContent = filtered.length + ' FOUND';
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state"><div class="empty-icon">🔍</div><h3>No results</h3><p>Try a different search term.</p></div>`;
+      return;
+    }
+    list.innerHTML = filtered.map((article, i) => `
+      <div class="saved-item" style="animation: sectionFadeIn 0.4s ease ${i * 0.06}s both;">
+        <div class="saved-item-img"><img src="${article.img}" onerror="this.src='${article.fallback}'" alt="${article.title}" /></div>
+        <div class="saved-item-content">
+          <div class="tag-row"><span class="mini-tag">${article.category}</span><span class="date-text">${article.date}</span></div>
+          <h4>${article.title}</h4><p>${article.desc}</p>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+// ========== INIT ==========
+(function(){
+  var role = applyDashboardRole();
+  var el = document.getElementById('welcomeBack');
+  var email = localStorage.getItem('stackly_email');
+  var emailEl = document.getElementById('loggedInEmail');
+  if (emailEl && email) emailEl.textContent = email;
+  if (el && email) {
+    var compactEmailName = email.split('@')[0] || email;
+    el.textContent = role === 'journalist' ? 'Welcome to the newsroom, ' + compactEmailName : 'Welcome back, ' + email;
+  }
+})();
+renderSavedArticles();
+renderFeed();
+renderHistory();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

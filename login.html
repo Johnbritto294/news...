@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Login — Stackly</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --ink: #0a0a0f;
+  --paper: #f8f5f0;
+  --red: #e8200c;
+  --gold: #d4a017;
+  --mid: #3a3a4a;
+  --light: #e8e4dc;
+  --white: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--ink);
+  color: var(--white);
+  height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+.auth-split {
+  display: flex;
+  width: 100%;
+  height: 100%;
+}
+
+/* LEFT SIDE - IMAGE */
+.auth-image {
+  flex: 1;
+  position: relative;
+  display: none;
+}
+@media (min-width: 900px) {
+  .auth-image { display: block; }
+}
+.auth-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.auth-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10,10,15,0.2), rgba(10,10,15,0.9));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 60px;
+}
+.auth-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 4px;
+}
+.auth-logo span { color: var(--red); }
+.auth-logo img{height:100px;display:block;opacity:1}
+.auth-quote {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  max-width: 500px;
+}
+.auth-quote span { color: var(--gold); }
+
+/* RIGHT SIDE - FORM */
+.auth-panel {
+  flex: 1;
+  max-width: 600px;
+  background: var(--ink);
+  padding: 40px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+.auth-panel::-webkit-scrollbar { width: 0; }
+
+.back-link {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 40px;
+  transition: color 0.3s;
+}
+.back-link:hover { color: var(--white); }
+
+.auth-header { margin-bottom: 40px; }
+.auth-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px;
+  margin-bottom: 12px;
+}
+.auth-header p {
+  color: rgba(255,255,255,0.6);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ROLE SELECTOR */
+.role-selector {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  background: rgba(255,255,255,0.05);
+  padding: 6px;
+  border-radius: 4px;
+}
+.role-btn {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: rgba(255,255,255,0.5);
+  padding: 12px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.3s;
+}
+.role-btn.active {
+  background: var(--red);
+  color: var(--white);
+  box-shadow: 0 4px 15px rgba(232,32,12,0.3);
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-group label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+.form-group input {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  color: var(--white);
+  padding: 14px 16px;
+  font-size: 14px;
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.form-group input:focus {
+  border-color: var(--red);
+  background: rgba(255,255,255,0.08);
+}
+
+.form-row-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -5px;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+}
+.forgot-pw {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gold);
+  text-decoration: none;
+}
+.forgot-pw:hover { text-decoration: underline; }
+
+.submit-btn {
+  background: var(--white);
+  color: var(--ink);
+  border: none;
+  padding: 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: all 0.3s;
+}
+.submit-btn:hover {
+  background: var(--red);
+  color: var(--white);
+}
+
+.auth-footer {
+  margin-top: 40px;
+  text-align: center;
+  font-size: 13px;
+  color: rgba(255,255,255,0.6);
+}
+.auth-footer a {
+  color: var(--white);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--white);
+  padding-bottom: 2px;
+  transition: all 0.3s;
+}
+.auth-footer a:hover {
+  color: var(--red);
+  border-color: var(--red);
+}
+
+/* Mobile Adjustments */
+@media (max-width: 900px) {
+  .auth-panel {
+    max-width: 100%;
+    padding: 40px;
+  }
+}
+@media (max-width: 480px) {
+  .auth-panel { padding: 30px 20px; }
+  .auth-header h1 { font-size: 32px; }
+  .role-selector { flex-direction: column; }
+}
+
+/* Entrance Animations */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s cubic-bezier(0.25,0.8,0.25,1) forwards;
+}
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.4s; }
+
+@keyframes fadeInUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+<body>
+
+<div class="auth-split">
+  <div class="auth-image">
+    <img src="images/auth_bg.webp" onerror="this.src='images/01.webp'" alt="Newsroom"/>
+    <div class="auth-overlay">
+      <div></div>
+      <div class="auth-quote">
+        "Truth is the ultimate currency of a functioning democracy."<br/>
+        <span>Welcome back.</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="auth-panel">
+    <a href="index.html" class="back-link fade-in-up">← Back to Home</a>
+    
+    <div class="auth-header fade-in-up delay-1">
+      <h1>Sign In</h1>
+      <p>Access your personalized news feed, saved articles, and exclusive content.</p>
+    </div>
+    
+    <div class="role-selector fade-in-up delay-2">
+      <button class="role-btn active" onclick="setRole('reader', this)">Reader</button>
+      <button class="role-btn" onclick="setRole('journalist', this)">Journalist</button>
+    </div>
+    
+     <form class="auth-form fade-in-up delay-3" action="dashboard.html" onsubmit="saveLogin(this)">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com" required/>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required/>
+      </div>
+      
+      <div class="form-row-between">
+        <label class="remember">
+          <input type="checkbox"/> Remember me
+        </label>
+        <a href="#" class="forgot-pw">Forgot Password?</a>
+      </div>
+      
+      <button type="submit" class="submit-btn" id="loginBtn">Login as Reader</button>
+    </form>
+    
+    <div class="auth-footer fade-in-up delay-4">
+      Don't have an account? <a href="signup.html">Create one</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let selectedRole = 'reader';
+
+  function setRole(role, btn) {
+    selectedRole = role;
+    document.querySelectorAll('.role-btn').forEach(btn => btn.classList.remove('active'));
+    btn.classList.add('active');
+    
+    const btnText = document.getElementById('loginBtn');
+    if(role === 'reader') btnText.textContent = 'Login as Reader';
+    if(role === 'journalist') btnText.textContent = 'Login to Newsroom';
+  }
+
+  function saveLogin(form) {
+    localStorage.setItem('stackly_email', form.querySelector('input[type=email]').value);
+    localStorage.setItem('stackly_role', selectedRole);
+  }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

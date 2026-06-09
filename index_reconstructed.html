@@ -1,0 +1,2073 @@
+{"step_index":0,"source":"USER_EXPLICIT","type":"USER_INPUT","status":"DONE","created_at":"2026-06-08T12:44:54Z","content":"<USER_REQUEST>\nafter entered credentials send message gos to 404 page only i dont need sent notification need to go 404 page\n</USER_REQUEST>\n<ADDITIONAL_METADATA>\nThe current local time is: 2026-06-08T18:14:54+05:30.\n</ADDITIONAL_METADATA>\n<USER_SETTINGS_CHANGE>\nThe user changed setting `Model Selection` from None to Gemini 3.1 Pro (Low). No need to comment on this change if the user doesn't ask about it. If reporting what model you are, please use a human readable name instead of the exact string.\n</USER_SETTINGS_CHANGE>"}
+{"step_index":1,"source":"SYSTEM","type":"CONVERSATION_HISTORY","status":"DONE","created_at":"2026-06-08T12:44:55Z"}
+{"step_index":2,"source":"SYSTEM","type":"EPHEMERAL_MESSAGE","status":"DONE","created_at":"2026-06-08T12:44:55Z","content":"The following is an <EPHEMERAL_MESSAGE> not actually sent by the user. It is provided by the system as a set of reminders and general important information to pay attention to. Do NOT respond to this message, just act accordingly.\n\n<EPHEMERAL_MESSAGE>\n<planning_mode>\nYou're in planning mode. Exercise judgement on whether the user's last request warrants a plan and take action accordingly.\nIf the user's request warrants a plan then follow this workflow:\n1. Research first before taking actions. Do not use your code editing tools or run modifying commands during this time.\n2. Create an implementation plan artifact w
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS — News & Magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+--ink:#0a0a0f;
+--paper:#f8f5f0;
+--red:#e8200c;
+--gold:#d4a017;
+--mid:#3a3a4a;
+--light:#e8e4dc;
+--white:#ffffff;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS — News & Magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+--ink:#0a0a0f;
+--paper:#f8f5f0;
+--red:#e8200c;
+{"step_index":29,"source":"MODEL","type":"PLANNER_RESPONSE","status":"DONE","created_at":"2026-06-08T12:49:01Z","thinking":"**Prioritizing Tool Usage**\n\nI'm now focusing on tool selection, emphasizing specific tools over general ones where possible. The goal is to optimize efficiency by leveraging tools tailored to particular tasks, like viewing files. This strategy promises a more targeted and less error-prone approach to problem-solving, which I will continue to refine and implement moving forward.\n\n\n**Refining Tool Choices**\n\nI'm recalling critical instruction 1 and 2. I'm focusing on refining tool selections to adhere to the restrictions. I see the 'send message' button's behavior and the form submit code in `index.html`. Considering specific tools for file viewing and analysis is key to improving this process.\n\n\n**Analyzing Form Submission Logic**\n\nI'm now investigating the form submission process in `index.html`, specifically lines 1579-1785. I've located the form's structure and the submit button's event listener. My focus is now on replicating the form validation of `contact.html` and redirecting to `404.html` if the form is empty, adding a similar function and checking on submit.\n\n\n**Implementing Form Validation**\n\nI'm now implementing form validation directly within the JavaScript. I'm focusing on a straightforward check for empty fields, and I'm adding basic visual feedback by highlighting invalid input elements in red, as in the example `contact.html`. I am making sure the inputs have a valid border color, and I've also implemented error highlighting for when an input value is empty. My goal is to add form validation similar to `co
+--mid:#3a3a4a;
+--light:#e8e4dc;
+--white:#ffffff;
+--nav-h:100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.menu-open,body.menu-open{overflow:hidden;height:100%}
+/* LOADER */
+#loader {
+position: fixed;
+inset: 0;
+z-index: 99999;
+background: #0a0a0f;
+display: flex;
+align-items: center;
+justify-content: center;
+transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.loader-content {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 15px;
+}
+.loader-logo-wrap {
+position: relative;
+width: 120px;
+height: 120px;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.loader-logo-img {
+width: 100%;
+height: auto;
+filter: brightness(0) invert(1) drop-shadow(0 0 12px rgba(232, 32, 12, 0.7));
+animation: logoPulse 0.4s ease-in-out infinite alternate;
+}
+.loader-bar {
+width: 180px;
+height: 2px;
+background: rgba(255, 255, 255, 0.07);
+border-radius: 2px;
+overflow: hidden;
+position: relative;
+}
+.loader-fill {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, var(--red), var(--gold));
+box-shadow: 0 0 8px var(--red);
+animation: loaderFillFast 0.2s cubic-bezier(0.1, 0.85, 0.25, 1) forwards;
+}
+.loader-text {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 14px;
+letter-spacing: 4px;
+color: var(--white);
+text-shadow: 0 0 5px rgba(255, 255, 255, 0.2);
+opacity: 0;
+animation: fadeInTextFast 0.1s ease forwards 0.05s;
+}
+
+@keyframes logoPulse {
+0% { transform: scale(0.96); opacity: 0.9; }
+100% { transform: scale(1.04); opacity: 1; }
+}
+@keyframes loaderFillFast {
+0% { width: 0%; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+box-shadow: 0 8px 25px rgba(232, 32, 12, 0.5);
+background: linear-gradient(135deg, #ff331f 0%, var(--red) 100%);
+}
+
+/* HERO */
+/* REDESIGNED INTERACTIVE HERO LAYOUT */
+.hero {
+min-height: calc(100vh - var(--nav-h));
+display: flex;
+background: var(--ink);
+position: relative;
+overflow: hidden;
+padding: 0;
+}
+.hero-editorial-wrapper {
+flex: 1.2;
+background: var(--paper);
+background-image: 
+linear-gradient(to right, rgba(10,10,15,0.02) 1px, transparent 1px),
+linear-gradient(to bottom, rgba(10,10,15,0.02) 1px, transparent 1px);
+background-size: 40px 40px;
+color: var(--ink);
+padding: 60px 80px;
+display: flex;
+flex-direction: column;
+justify-content: center;
+position: relative;
+z-index: 2;
+border-right: 1px solid var(--light);
+}
+.hero-editorial-wrapper::after {
+content: '';
+position: absolute;
+top: 0; right: 0; bottom: 0;
+width: 1px;
+background: var(--light);
+z-index: 3;
+}
+.hero-slide {
+display: none;
+}
+.hero-slide.active {
+display: flex;
+flex-direction: column;
+}
+
+/* Editorial Typography animations */
+.hero-slide.active .hero-tag {
+animation: fadeInUpText 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.hero-slide.active h1 {
+animation: fadeInUpText 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+text-decoration: none;
+display: inline-block;
+border: 1px solid var(--red);
+align-self: flex-start;
+transition: all 0.3s ease;
+}
+.btn-hero-cta:hover {
+background: transparent;
+color: var(--red);
+box-shadow: 0 8px 25px rgba(232,32,12,0.2);
+}
+
+/* Redesigned Visual Panel with Ken Burns */
+.hero-visual-wrapper {
+flex: 1;
+position: relative;
+overflow: hidden;
+z-index: 1;
+background: var(--ink);
+border-radius: 0 0 0 24px;
+}
+.hero-image-slide {
+position: absolute;
+inset: 0;
+opacity: 0;
+z-index: 1;
+will-change: opacity;
+}
+.hero-image-slide.active {
+opacity: 1;
+z-index: 2;
+}
+.hero-image-slide img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+will-change: transform;
+}
+.hero-visual-overlay {
+position: absolute;
+inset: 0;
+background: linear-gradient(to right, rgba(10,10,15,0.7) 0%, rgba(10,10,15,0.15) 50%, rgba(10,10,15,0.4) 100%);
+z-index: 3;
+pointer-events: none;
+}
+
+/* Premium Timeline Navigation styling */
+.hero-timelines {
+display: flex;
+gap: 24px;
+margin-top: 48px;
+border-top: 1px solid var(--light);
+padding-top: 24px;
+z-index: 10;
+}
+.hero-timeline-btn {
+flex: 1;
+display: flex;
+gap: 12px;
+align-items: flex-start;
+cursor: pointer;
+opacity: 0.35;
+transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.hero-timeline-btn:hover {
+opacity: 0.85;
+transform: translateY(-2px);
+}
+.hero-timeline-btn.active {
+opacity: 1;
+}
+.hero-timeline-btn .num {
+font-family: 'Bebas Neue', sans-serif;
+font-size: 18px;
+color: var(--red);
+line-height: 1;
+}
+.hero-timeline-btn .timeline-meta {
+flex: 1;
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
+.hero-timeline-btn .label {
+font-size: 11px;
+font-weight: 700;
+letter-spacing: 1px;
+text-transform: uppercase;
+color: var(--ink);
+}
+.hero-timeline-btn .progress-track {
+width: 100%;
+height: 2px;
+background: rgba(10, 10, 15, 0.1);
+position: relative;
+border-radius: 1px;
+overflow: hidden;
+}
+.hero-timeline-btn .progress-fill {
+position: absolute;
+top: 0;
+left: 0;
+height: 100%;
+width: 0%;
+background: var(--red);
+transition: none;
+}
+
+/* SECTION BASE */
+section{padding:80px 0}
+.container{max-width:1400px;margin:0 auto;padding:0 40px}
+.section-header{display:flex;align-items:baseline;gap:20px;margin-bottom:48px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:3px;color:var(--ink)}
+.section-line{flex:1;height:1px;background:var(--light)}
+.section-more{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;transition:opacity .2s}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<span>World Leaders Gather for Climate Summit in Geneva</span>
+<span>SpaceX Launches 50th Mission of the Year</span>
+<span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+<span>Olympic Preparations Intensify in Host City</span>
+<span>Central Banks Signal Interest Rate Decisions Coming</span>
+<span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+<span>World Leaders Gather for Climate Summit in Geneva</span>
+<span>SpaceX Launches 50th Mission of the Year</span>
+<span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+<span>Olympic Preparations Intensify in Host City</span>
+<span>Central Banks Signal Interest Rate Decisions Coming</span>
+</div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo" style="display:inline-block;"><img src="images/stacklylogo.webp" alt="Stackly" style="height:90px; display:block;"></a>
+<ul class="nav-links">
+<li><a href="index.html">Home</a></li>
+<li><a href="features.html" class="active">Features</a></li>
+<li><a href="services.html">Services</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="blog.html">Blog</a></li>
+<li><a href="contact.html">Contact</a></li>
+</ul>
+<div class="nav-right">
+<a href="login.html" class="btn-login">Login</a>
+<a href="404.html" class="b
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+.reveal-right{opacity:0;transform:translateX(30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.95);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+
+/* 3D TILT EFFECT */
+.tilt-3d{transition:transform .4s ease}
+
+/* BACKGROUND ANIMATION */
+.bg-anim{position:relative;overflow:hidden}
+.bg-anim::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(232,32,12,.04) 0%,transparent 70%);border-radius:50%;top:-200px;right:-200px;animation:bgFloat 8s ease-in-out infinite}
+.bg-anim::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(212,160,23,.04) 0%,transparent 70%);border-radius:50%;bottom:-100px;left:-100px;animation:bgFloat 10s ease-in-out infinite reverse}
+@keyframes bgFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+<div class="meta"><span>By <strong>Dr. Ana Rodriguez</strong></span> <span>·</span> <span>May 28, 2026</span></div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="featured-h-row">
+<div class="featured-h-card tilt-3d reveal">
+<img src="images/12.webp"
+onerror="this.src='images/13.webp'" alt="Feature 4"/>
+<div class="featured-h-overlay"></div>
+<div class="featured-h-content">
+<span class="tag">Health</span>
+<h3>New Study Links Exercise to Significant Reduction in Alzheimer's Risk</h3>
+<div class="meta">Mar 10, 2026 · 5 min read</div>
+</div>
+</div>
+<div class="featured-h-card tilt-3d reveal delay-1">
+<img src="images/14.webp"
+onerror="this.src='images/15.webp'" alt="Feature 5"/>
+<div class="featured-h-overlay"></div>
+<div class="featured-h-content">
+<span class="tag">Business</span>
+<h3>Global Supply Chains Stabilize as Trade Agreements Take Effect</h3>
+<div class="meta">Feb 22, 2026 · 6 min read</div>
+</div>
+</div>
+<div class="featured-h-card tilt-3d reveal delay-2">
+<img src="images/16.webp"
+onerror="this.src='images/17.webp'" alt="Feature 6"/>
+<div class="featured-h-overlay"></div>
+<div class="featured-h-content">
+<span class="tag">Culture</span>
+<h3>Cannes Film Festival 2026: Top Picks and Must-See Screenings</h3>
+<div class="meta">May 12, 2026 · 4 min read</div>
+.opinion-grid{grid-template-columns:1fr}
+.podcast-grid{grid-template-columns:1fr}
+.services-grid{grid-template-columns:1fr 1fr}
+.blog-grid{grid-template-columns:1fr 1fr}
+.video-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.featured-grid{grid-template-columns:1fr}
+.featured-row{grid-template-columns:1fr}
+.services-grid{grid-template-columns:1fr}
+.blog-grid{grid-template-columns:1fr}
+.form-row{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.magazine-grid{grid-template-columns:1fr}
+.podcast-card{grid-template-columns:1fr}
+.podcast-card-thumb img{width:100%;height:200px}
+.hero-timeline-btn .label {
+display: none;
+}
+.hero-timelines {
+gap: 12px;
+margin-top: 30px;
+}
+}
+
+/* MICRO INTERACTIONS */
+button,a{transition:all .25s}
+.btn-pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,32,12,.4)}50%{box-shadow:0 0 0 10px rgba(232,32,12,0)}}
+
+/* FLOATING LABEL */
+.float-cta{position:fixed;bottom:30px;right:30px;z-index:400;background:var(--red);color:var(--white);border:none;width:52px;height:52px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(232,32,12,.4);transition:transform .3s,box-shadow .3s}
+.float-cta:hover{transform:scale(1.1) rotate(90deg);box-shadow:0 8px 30px rgba(232,32,12,.5)}
+
+/* TOP PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--red);z-index:9999;transition:width .1s}
+.ticker-bar{background:var(--red);color:var(--white);height:36px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:100}
+.ticker-label{background:var(--ink);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;padding:0 20px;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2}
+.ticker-label::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.ticker-content{display:flex;align-items:center;animation:tickerScroll 30s linear infinite;white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden}
+.ticker-content span{font-size:12px;letter-spacing:1px;padding:0 30px;border-right:1px solid rgba(255,255,255,.3)}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@media(max-width:600px){
+  .ticker-label{font-size:12px;letter-spacing:1.5px;padding:0 12px}
+  .ticker-content span{font-size:11px;padding:0 18px}
+}
+</style>
+</head>
+<body>
+
+
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Float Button -->
+<button class="float-cta" title="Get Started">↑</button>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+<div class="ticker-label">BREAKING</div>
+<div class="ticker-content" id="ticker">
+<span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+<span>World Leaders Gather for Climate Summit in Geneva</span>
+<span>SpaceX Launches 50th Mission of the Year</span>
+<span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+<span>Olympic Preparations Intensify in Host City</span>
+<span>Central Banks Signal Interest Rate Decisions Coming</span>
+<span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+<span>World Leaders Gather for Climate Summit in Geneva</span>
+<span>SpaceX Launches 50th Mission of the Year</span>
+<span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+<span>Olympic Preparations Intensify in Host City</span>
+<span>Central Banks Signal Interest Rate Decisions Coming</span>
+</div>
+</div>
+
+
+
+<!-- NAVBAR -->
+<nav id="navbar">
+<div class="nav-inner">
+<a href="index.html" class="nav-logo" style="display:inline-block;"><img src="images/stacklylogo.webp" alt="Stackly" style="height:90px; display:block;"></a>
+<ul class="nav-links">
+<li><a href="index.html" class="active">Home</a></li>
+<li><a href="features.html">Features</a></li>
+<li><a hr
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="hero-slide" data-slide="2">
+<span class="hero-tag">Science & Space</span>
+<h1>NASA Confirms Water Ice Found in Permanently Shadowed Lunar Craters</h1>
+<p class="hero-summary">Data returned from deep space probes shows definitive signatures of surface water ice in the Moon's polar regions, opening up new opportunities for lunar base habitation.</p>
+<div class="hero-meta-author">By <strong>Dr. Ana Rodriguez</strong> &nbsp;·&nbsp; June 7, 2026 &nbsp;·&nbsp; 4 min read</div>
+<a href="404.html" class="btn-hero-cta">Read Cover Story →</a>
+</div>
+
+<!-- Timeline indicators -->
+<div class="hero-timelines">
+<div class="hero-timeline-btn active" data-slide="0">
+<span class="num">01</span>
+<div class="timeline-meta">
+<span class="label">Economy</span>
+<div class="progress-track"><div class="progress-fill"></div></div>
+</div>
+</div>
+<div class="hero-timeline-btn" data-slide="1">
+<span class="num">02</span>
+<div class="timeline-meta">
+<span class="label">Technology</span>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="article-item-meta">By Ana Rodriguez · 2 hr ago · 5 min read</div>
+</div>
+</div>
+<div class="article-item reveal">
+<img src="images/24.webp"
+onerror="this.src='images/25.webp'" alt="Article 3"/>
+<div class="article-item-body">
+<span class="article-item-tag">Technology</span>
+<h4>Apple Unveils Revolutionary Mixed Reality Headset at Worldwide Developers Conference</h4>
+<p>The long-anticipated device promises to blend digital and physical worlds seamlessly, with an 8-hour battery life and advanced hand-tracking capabilities.</p>
+<div class="article-item-meta">By Tech Desk · 3 hr ago · 8 min read</div>
+</div>
+</div>
+<div class="article-item reveal">
+<img src="images/26.webp"
+onerror="this.src='images/27.webp'" alt="Article 4"/>
+<div class="article-item-body">
+<span class="article-item-tag">Health</span>
+<h4>mRNA Vaccine Technology Adapted for Cancer Treatment Shows 90% Efficacy in Trials</h4>
+<p>Building on pandemic-era breakthroughs, researchers have developed personalized cancer vaccines that target individual tumor mutations with remarkable precision.</p>
+<div class="article-item-meta">By Dr. Chen Wei · 5 hr ago · 10 min read</div>
+</div>
+</div>
+<div class="article-item reveal">
+<img src="images/28.webp"
+onerror="this.src='images/29.webp'" alt="Article 5"/>
+<div class="article-item-body">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="article-item-meta">By Elena Foster · 8 hr ago · 6 min read</div>
+</div>
+</div>
+</div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+<div class="sidebar-widget reveal">
+<h3 class="widget-title">Trending Now</h3>
+<div class="trending-list">
+<div class="trending-item">
+<span class="trending-num">01</span>
+<div class="trending-body">
+<h5>Elon Musk's X Platform Reaches 1 Billion Daily Active Users</h5>
+<span>Business · 1.2M reads</span>
+</div>
+</div>
+<div class="trending-item">
+<span class="trending-num">02</span>
+<div class="trending-body">
+<h5>Scientists Develop First Working Brain-Computer Interface for Paralyzed Patients</h5>
+<span>Science · 980K reads</span>
+</div>
+</div>
+<div class="trending-item">
+<span class="trending-num">03</span>
+<div class="trending-body">
+<h5>Taylor Swift Announces World Tour Dates for 2026</h5>
+<span>Culture · 875K reads</span>
+</div>
+</div>
+<div class="trending-item">
+<span class="trending-num">04</span>
+<div class="trending-body">
+<h5>Ukraine Peace Talks Resume in Vienna After Two-Year Hiatus</h5>
+<span>World · 760K reads</span>
+</div>
+
+
+
+
+
+
+
+
+
+</div>
+<div class="sidebar-widget newsletter-box reveal">
+<h3>Stay Informed</h3>
+<p>Get the most important stories delivered to your inbox every morning — completely free.</p>
+<div class="newsletter-input">
+<input type="email" placeholder="Your email address"/>
+<button>Join</button>
+</div>
+</div>
+<div class="sidebar-widget reveal">
+<h3 class="widget-title">Popular Tags</h3>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Politics</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">AI & Tech</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Climate</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Economy</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Space</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Health</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Culture</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Opinion</span>
+<span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Sports</span>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+<div class="contact-detail">
+<div class="icon">📞</div>
+<div>
+<h5>Newsroom</h5>
+<p>+1 (212) 456-7890</p>
+</div>
+</div>
+</div>
+<div class="contact-form reveal-right">
+<div class="form-row">
+<div class="form-group">
+<label>First Name</label>
+<input type="text" placeholder="John"/>
+</div>
+<div class="form-group">
+<label>Last Name</label>
+<input type="text" placeholder="Doe"/>
+</div>
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" placeholder="john@example.com"/>
+</div>
+<div class="form-group">
+<label>Subject</label>
+<select>
+<option>News Tip</option>
+<option>Advertising</option>
+<option>Partnership</option>
+<option>General Inquiry</option>
+<option>Press Inquiry</option>
+</select>
+</div>
+<div class="form-group">
+<label>Message</label>
+<textarea placeholder="Tell us more about your inquiry..."></textarea>
+</div>
+<button class="form-submit btn-pulse">Send Message</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div class="footer-brand reveal-left">
+<span class="logo" style="display:inline-block;"><img src="images/stacklylogo-dark.webp" alt="Stackly" style="height:90px; display:block;"></span>
+<p>NEXUS is an independent media organization committed to rigorous, fearless journalism. We believe in a future where truth is not a commodity and every voice deserves to be heard.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</div>
+</div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+setTimeout(() => document.body.classList.add('loaded'), 2000);
+});
+
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+cursor.style.left = e.clientX + 'px';
+cursor.style.top = e.clientY + 'px';
+setTimeout(() => {
+ring.style.left = e.clientX + 'px';
+ring.style.top = e.clientY + 'px';
+}, 80);
+});
+document.querySelectorAll('a,button,.featured-card,.article-item,.blog-card,.podcast-card,.hero-timeline-btn').forEach(el => {
+el.addEventListener('mouseenter', () => {
+cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+ring.style.borderColor = 'var(--red)';
+});
+el.addEventListener('mouseleave', () => {
+cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+ring.style.transform = 'translate(-50%,-50%) scale(1)';
+ring.style.borderColor = 'var(--red)';
+});
+});
+
+// Scroll progress
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+bar.style.width = pct + '%';
+// Navbar shadow
+document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Newsletter micro-interaction
+document.querySelector('.newsletter-input button').addEventListener('click', function() {
+const input = this.previousElementSibling;
+if(input.value.includes('@')) {
+this.textContent = '✓ Done!';
+this.style.background = '#27ae60';
+input.value = '';
+setTimeout(() => { this.textContent = 'Join'; this.style.background = ''; }, 2500);
+} else {
+input.style.borderBottom = '2px solid var(--red)';
+input.placeholder = 'Valid email please!';
+setTimeout(() => { input.style.borderBottom = ''; input.placeholder = 'Your email address'; }, 2000);
+}
+});
+
+// Form submit
+const form = document.querySelector('.contact-form');
+const formInputs = form ? form.querySelectorAll('input, textarea, select') : [];
+
+function isValidContactForm() {
+let allFilled = true;
+formInputs.forEach((el) => {
+const val = (el.value || '').trim();
+if (!val) {
+allFilled = false;
+el.style.borderColor = 'var(--red)';
+} else {
+el.style.borderColor = '';
+}
+});
+return allFilled;
+}
+
+if (form) {
+formInputs.forEach((el) => {
+el.addEventListener('input', () => {
+if ((el.value || '').trim()) {
+el.style.borderColor = '';
+}
+});
+});
+}
+
+document.querySelector('.form-submit').addEventListener('click', function(e) {
+e.preventDefault();
+if (!isValidContactForm()) return;
+window.location.href = '404.html';
+});
+
+// Redesigned Hero Carousel Logic
+let heroActiveIndex = 0;
+const heroSlideDuration = 6000;
+let heroElapsed = 0;
+let heroLastTime = Date.now();
+let heroIsPaused = false;
+
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroTimelineBtns = document.querySelectorAll('.hero-timeline-btn');
+
+function heroGoToSlide(index) {
+heroElapsed = 0;
+if (form) {
+formInputs.forEach((el, index) => {
+const isNameField = (index === 0 || index === 1);
+
+el.addEventListener('input', () => {
+const val = el.value || '';
+
+if (isNameField) {
+let errorSpan = el.parentNode.querySelector('.name-error-msg');
+if (!errorSpan) {
+
+
+
+
+
+
+
+
+errorSpan.textContent = 'use alpha only';
+el.parentNode.appendChild(errorSpan);
+}
+
+if (/[0-9]/.test(val)) {
+el.value = val.replace(/[0-9]/g, '');
+el.style.borderColor = 'var(--red)';
+errorSpan.style.display = 'block';
+
+if (el.timeoutId) clearTimeout(el.timeoutId);
+el.timeoutId = setTimeout(() => {
+if (!/[0-9]/.test(el.value)) {
+errorSpan.style.display = 'none';
+if (el.value.trim()) {
+el.style.borderColor = '';
+}
+}
+}, 2000);
+} else {
+errorSpan.style.display = 'none';
+if (val.trim()) {
+el.style.borderColor = '';
+}
+}
+} else {
+if (val.trim()) {
+el.style.borderColor = '';
+}
+}
+});
+});
+}
+
+document.querySelector('.form-submit').addEventListener('click', function(e) {
+e.preventDefault();
+if (!isValidContactForm()) return;
+window.location.href = '404.html';
+});
+
+// Redesigned Hero Carousel Logic
+let heroActiveIndex = 0;
+const heroSlideDuration = 6000;
+let heroElapsed = 0;
+let heroLastTime = Date.now();
+let heroIsPaused = false;
+
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroTimelineBtns = document.querySelectorAll('.hero-timeline-btn');
+
+function heroGoToSlide(index) {
+heroElapsed = 0;
+heroActiveIndex = index;
+
+document.querySelectorAll('.hero-timeline-btn .progress-fill').forEach(fill => {
+fill.style.width = '0%';
+});
+
+heroSlides.forEach((slide, i) => {
+slide.classList.toggle('active', i === heroActiveIndex);
+});
+heroTimelineBtns.forEach((btn, i) => {
+btn.classList.toggle('active', i === heroActiveIndex);
+});
+}
+
+next.style.opacity = '1';
+
+// Ken Burns zoom on the incoming image
+if (nextImg) {
+nextImg.style.transition = 'transform 4s cubic-bezier(0.16, 1, 0.3, 1)';
+nextImg.style.transform = 'scale(1)';
+}
+});
+
+// After transition completes, clean up the old slide
+setTimeout(() => {
+current.classList.remove('active');
+current.style.opacity = '0';
+current.style.zIndex = '1';
+current.style.transition = '';
+next.style.zIndex = '2';
+next.style.transition = '';
+}, 1050);
+
+currentImg = nextIndex;
+}
+
+function nextImage() {
+if (isPausedImg) return;
+const next = (currentImg + 1) % totalImgs;
+transitionToImage(next);
+}
+
+function startImageCarousel() {
+if (imgTimer) clearInterval(imgTimer);
+imgTimer = setInterval(nextImage, IMAGE_INTERVAL);
+}
+
+// Pause on hover, resume on leave
+const heroEl = document.getElementById('home');
+if (heroEl) {
+heroEl.addEventListener('mouseenter', () => {
+isPausedImg = true;
+});
+heroEl.addEventListener('mouseleave', () => {
+isPausedImg = false;
+});
+}
+
+// Start the carousel
+startImageCarousel();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+next.style.opacity = '1';
+
+// Ken Burns zoom on the incoming image
+if (nextImg) {
+nextImg.style.transition = 'transform 4s cubic-bezier(0.16, 1, 0.3, 1)';
+nextImg.style.transform = 'scale(1)';
+}
+});
+
+// After transition completes, clean up the old slide
+setTimeout(() => {
+current.classList.remove('active');
+current.style.opacity = '0';
+current.style.zIndex = '1';
+current.style.transition = '';
+next.style.zIndex = '2';
+next.style.transition = '';
+}, 1050);
+
+currentImg = nextIndex;
+}
+
+function nextImage() {
+if (isPausedImg) return;
+const next = (currentImg + 1) % totalImgs;
+transitionToImage(next);
+}
+
+function startImageCarousel() {
+if (imgTimer) clearInterval(imgTimer);
+imgTimer = setInterval(nextImage, IMAGE_INTERVAL);
+}
+
+// Pause on hover, resume on leave
+const heroEl = document.getElementById('home');
+if (heroEl) {
+heroEl.addEventListener('mouseenter', () => {
+isPausedImg = true;
+});
+heroEl.addEventListener('mouseleave', () => {
+isPausedImg = false;
+});
+}
+
+// Start the carousel
+startImageCarousel();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
+

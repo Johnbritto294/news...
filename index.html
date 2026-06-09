@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>STACKLY — News & Magazine</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0a0a0f;
+  --paper:#f8f5f0;
+  --red:#e8200c;
+  --gold:#d4a017;
+  --mid:#3a3a4a;
+  --light:#e8e4dc;
+  --white:#ffffff;
+  --nav-h:100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.menu-open,body.menu-open{overflow:hidden;height:100%}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.loader-logo{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--white);letter-spacing:8px;opacity:0;animation:loaderPop .5s .3s forwards}
+.loader-bar{width:200px;height:2px;background:#333;overflow:hidden}
+.loader-fill{height:100%;background:var(--red);animation:loaderFill 1.8s ease forwards}
+.loader-text{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:4px;color:#666;text-transform:uppercase;opacity:0;animation:loaderPop .4s .5s forwards}
+@keyframes loaderPop{to{opacity:1}}
+@keyframes loaderFill{0%{width:0}100%{width:100%}}
+body.loaded #loader{animation:loaderOut .5s 2s forwards}
+@keyframes loaderOut{to{opacity:0;pointer-events:none}}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--light)}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:all .15s ease;opacity:.5}
+body:hover .cursor-ring{opacity:1}
+
+
+
+/* NAVBAR */
+nav{position:sticky;top:0;z-index:500;background:rgba(248,245,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--light);transition:all .3s}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.1)}
+nav.scrolled .nav-inner{height:70px}
+nav.scrolled .nav-logo img{height:55px !important}
+nav.scrolled .nav-inner{height:70px}
+nav.scrolled .nav-logo img{height:55px !important}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 40px;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:30px;transition:height .3s ease}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--ink);text-decoration:none;letter-spacing:3px;position:relative;margin-left:20px}
+.nav-logo span{color:var(--red)}
+.nav-logo img{height:90px !important;display:block;transition:height .3s ease}
+.nav-logo::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:.3s}
+.nav-logo:hover::after{transform:scaleX(1);transform-origin:left}
+.page-logo{margin-bottom:8px}.page-logo img{height:60px;display:block}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:.5px;color:var(--mid);text-decoration:none;padding:8px 14px;border-radius:4px;transition:all .25s;position:relative;text-transform:uppercase}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:14px;right:14px;height:1.5px;background:var(--red);transform:scaleX(0);transition:.25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.active{color:#ff6b00;font-weight:700}
+.nav-links a.active::after{transform:scaleX(1);background:#ff6b00}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-login{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:8px 20px;border-radius:2px;transition:all .25s}
+.btn-login:hover{background:var(--ink);color:var(--paper)}
+.btn-subscribe{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--white);background:var(--red);padding:8px 20px;border-radius:2px;text-decoration:none;border:1.5px solid var(--red);transition:all .25s;position:relative;overflow:hidden}
+.btn-subscribe::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,.15);transition:.3s}
+.btn-subscribe:hover::before{left:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  top: var(--nav-h);
+  background: radial-gradient(circle at 100% 0%, rgba(232, 32, 12, 0.18), transparent 50%), 
+              radial-gradient(circle at 0% 100%, rgba(212, 160, 23, 0.08), transparent 50%), 
+              #0a0a0f;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 499;
+  display: flex;
+  flex-direction: column;
+  padding: 50px 40px;
+  gap: 12px;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  counter-reset: menu-counter;
+}
+.mobile-menu.open {
+  transform: translateX(0);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile) {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  position: relative;
+  padding-left: 55px;
+  display: flex;
+  align-items: center;
+  height: 55px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(20px);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile)::before {
+  counter-increment: menu-counter;
+  content: "0" counter(menu-counter);
+  position: absolute;
+  left: 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--red);
+  letter-spacing: 2px;
+  opacity: 0.6;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile)::after {
+  content: '';
+  position: absolute;
+  left: 55px;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--red), var(--gold));
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile):hover {
+  color: var(--white);
+  padding-left: 65px;
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile):hover::before {
+  opacity: 1;
+  color: var(--white);
+  transform: scale(1.1);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile):hover::after {
+  width: 40px;
+}
+.mobile-menu a.active:not(.btn-login-mobile):not(.btn-subscribe-mobile) {
+  color: #ff6b00;
+  font-weight: 800;
+  padding-left: 65px;
+}
+.mobile-menu a.active:not(.btn-login-mobile):not(.btn-subscribe-mobile)::before {
+  color: var(--gold);
+  opacity: 1;
+}
+.mobile-menu a.active:not(.btn-login-mobile):not(.btn-subscribe-mobile)::after {
+  width: 40px;
+  background: #ff6b00;
+}
+
+/* Entrance Animations on open */
+.mobile-menu.open a:not(.btn-login-mobile):not(.btn-subscribe-mobile) {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu.open a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.open a:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu.open a:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu.open a:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu.open a:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu.open a:nth-child(6) { transition-delay: 0.35s; }
+
+.mobile-menu-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+}
+.mobile-menu.open .mobile-menu-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-login-mobile {
+  display: block;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+  padding: 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+.btn-login-mobile:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.08);
+}
+.btn-subscribe-mobile {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, var(--red) 0%, #c41a0a 100%);
+  border: none;
+  color: var(--white);
+  padding: 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(232, 32, 12, 0.3);
+}
+.btn-subscribe-mobile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(232, 32, 12, 0.5);
+  background: linear-gradient(135deg, #ff331f 0%, var(--red) 100%);
+}
+
+/* HERO */
+/* REDESIGNED INTERACTIVE HERO LAYOUT */
+.hero {
+  min-height: calc(100vh - var(--nav-h));
+  display: flex;
+  background: var(--ink);
+  position: relative;
+  overflow: hidden;
+  padding: 0;
+}
+.hero-editorial-wrapper {
+  flex: 1.2;
+  background: var(--paper);
+  background-image: 
+    linear-gradient(to right, rgba(10,10,15,0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10,10,15,0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--ink);
+  padding: 60px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  border-right: 1px solid var(--light);
+}
+.hero-editorial-wrapper::after {
+  content: '';
+  position: absolute;
+  top: 0; right: 0; bottom: 0;
+  width: 1px;
+  background: var(--light);
+  z-index: 3;
+}
+.hero-slide {
+  display: none;
+}
+.hero-slide.active {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Editorial Typography animations */
+.hero-slide.active .hero-tag {
+  animation: fadeInUpText 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+.hero-slide.active h1 {
+  animation: fadeInUpText 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+.hero-slide.active .hero-summary {
+  animation: fadeInUpText 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+.hero-slide.active .hero-meta-author {
+  animation: fadeInUpText 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+}
+.hero-slide.active .btn-hero-cta {
+  animation: fadeInUpText 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+}
+
+@keyframes fadeInUpText {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--red);
+  margin-bottom: 24px;
+  display: inline-block;
+  border-bottom: 2px solid var(--red);
+  padding-bottom: 4px;
+  align-self: flex-start;
+}
+.hero-slide h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(32px, 3.8vw, 56px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--ink);
+  margin-bottom: 24px;
+}
+.hero-summary {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--mid);
+  margin-bottom: 32px;
+  max-width: 540px;
+}
+.hero-meta-author {
+  font-size: 12px;
+  color: #777;
+  margin-bottom: 40px;
+}
+.hero-meta-author strong {
+  color: var(--ink);
+}
+.btn-hero-cta {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 2px;
+  color: var(--white);
+  background: var(--red);
+  padding: 16px 36px;
+  text-decoration: none;
+  display: inline-block;
+  border: 1px solid var(--red);
+  align-self: flex-start;
+  transition: all 0.3s ease;
+}
+.btn-hero-cta:hover {
+  background: transparent;
+  color: var(--red);
+  box-shadow: 0 8px 25px rgba(232,32,12,0.2);
+}
+
+/* Redesigned Visual Panel with Ken Burns */
+.hero-visual-wrapper {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+  background: var(--ink);
+  border-radius: 0 0 0 24px;
+}
+.hero-image-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  z-index: 1;
+  will-change: opacity;
+}
+.hero-image-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+.hero-image-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  will-change: transform;
+}
+.hero-visual-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10,10,15,0.7) 0%, rgba(10,10,15,0.15) 50%, rgba(10,10,15,0.4) 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Premium Timeline Navigation styling */
+.hero-timelines {
+  display: flex;
+  gap: 24px;
+  margin-top: 48px;
+  border-top: 1px solid var(--light);
+  padding-top: 24px;
+  z-index: 10;
+}
+.hero-timeline-btn {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  cursor: pointer;
+  opacity: 0.35;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.hero-timeline-btn:hover {
+  opacity: 0.85;
+  transform: translateY(-2px);
+}
+.hero-timeline-btn.active {
+  opacity: 1;
+}
+.hero-timeline-btn .num {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  color: var(--red);
+  line-height: 1;
+}
+.hero-timeline-btn .timeline-meta {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hero-timeline-btn .label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.hero-timeline-btn .progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(10, 10, 15, 0.1);
+  position: relative;
+  border-radius: 1px;
+  overflow: hidden;
+}
+.hero-timeline-btn .progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background: var(--red);
+  transition: none;
+}
+
+/* SECTION BASE */
+section{padding:80px 0}
+.container{max-width:1400px;margin:0 auto;padding:0 40px}
+.section-header{display:flex;align-items:baseline;gap:20px;margin-bottom:48px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:3px;color:var(--ink)}
+.section-line{flex:1;height:1px;background:var(--light)}
+.section-more{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;transition:opacity .2s}
+.section-more:hover{opacity:.7}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:0;margin-bottom:40px;border-bottom:2px solid var(--light);overflow-x:auto}
+.cat-tab{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 20px;cursor:pointer;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.cat-tab.active,.cat-tab:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* FEATURED GRID */
+.featured-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px}
+.featured-card{position:relative;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:var(--ink)}
+.featured-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.featured-card:hover img{transform:scale(1.06)}
+.featured-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%);transition:background .3s}
+.featured-card:hover .featured-card-overlay{background:linear-gradient(to top,rgba(0,0,0,.9) 0%,rgba(0,0,0,.15) 70%)}
+.featured-card-body{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.featured-card-body .tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:block}
+.featured-card-body h3{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--white);line-height:1.4;margin-bottom:8px;transition:color .2s}
+.featured-card:hover h3{color:var(--gold)}
+.featured-card-body .meta{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.5px}
+.featured-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2px}
+
+/* ARTICLE LIST */
+.articles-section{background:var(--white)}
+.articles-layout{display:grid;grid-template-columns:1fr 340px;gap:60px}
+.article-list{display:flex;flex-direction:column;gap:0}
+.article-item{display:grid;grid-template-columns:120px 1fr;gap:20px;padding:24px 0;border-bottom:1px solid var(--light);transition:background .2s;cursor:pointer;align-items:start}
+.article-item:hover{background:var(--paper);margin:0 -20px;padding:24px 20px}
+.article-item img{width:120px;height:80px;object-fit:cover;transition:transform .4s}
+.article-item:hover img{transform:scale(1.03)}
+.article-item-body{}
+.article-item-tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:6px;display:block}
+.article-item-body h4{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:8px}
+.article-item-body p{font-size:13px;line-height:1.6;color:var(--mid);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.article-item-meta{font-size:10px;color:#999;margin-top:8px;letter-spacing:.3px}
+
+/* SIDEBAR */
+.sidebar{}
+.sidebar-widget{margin-bottom:40px}
+.widget-title{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;color:var(--ink);padding-bottom:12px;border-bottom:2px solid var(--ink);margin-bottom:20px}
+.trending-list{display:flex;flex-direction:column;gap:16px}
+.trending-item{display:flex;align-items:start;gap:14px;cursor:pointer;transition:opacity .2s}
+.trending-item:hover{opacity:.75}
+.trending-num{font-family:'Bebas Neue',sans-serif;font-size:32px;color:var(--light);line-height:1;flex-shrink:0}
+.trending-body h5{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;line-height:1.4;color:var(--ink);margin-bottom:4px}
+.trending-body span{font-size:10px;color:#999;letter-spacing:.3px}
+
+/* NEWSLETTER */
+.newsletter-box{background:var(--ink);padding:30px;color:var(--white)}
+.newsletter-box h3{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;margin-bottom:8px}
+.newsletter-box p{font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;margin-bottom:20px}
+.newsletter-input{display:flex;gap:0}
+.newsletter-input input{flex:1;background:#1a1a2a;border:none;outline:none;padding:12px 14px;font-size:13px;color:var(--white);font-family:'DM Sans',sans-serif}
+.newsletter-input input::placeholder{color:#555}
+.newsletter-input button{background:var(--red);color:var(--white);border:none;padding:12px 18px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .2s}
+.newsletter-input button:hover{background:#c41a0a}
+
+/* MAGAZINE SECTION */
+.magazine-section{background:var(--ink)}
+.magazine-section .section-title{color:var(--white)}
+.magazine-section .section-line{background:#333}
+.magazine-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2px}
+.mag-card{position:relative;overflow:hidden;cursor:pointer;background:#111}
+.mag-card.tall{grid-row:span 2}
+.mag-card img{width:100%;height:100%;min-height:280px;object-fit:cover;transition:transform .7s ease;display:block}
+.mag-card.tall img{min-height:580px}
+.mag-card:hover img{transform:scale(1.05)}
+.mag-card-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.1) 55%,transparent 100%)}
+.mag-card-body{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.mag-card-body .issue{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}
+.mag-card-body h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:var(--white);line-height:1.3;margin-bottom:12px}
+.mag-card.tall .mag-card-body h3{font-size:34px}
+.mag-card-body p{font-size:12px;color:rgba(255,255,255,.55);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mag-read-btn{margin-top:16px;display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);border:1px solid rgba(255,255,255,.3);padding:8px 16px;transition:all .3s}
+.mag-card:hover .mag-read-btn{background:var(--red);border-color:var(--red)}
+
+/* OPINION / COLUMNISTS */
+.opinion-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.opinion-card{padding:32px;border:1px solid var(--light);position:relative;transition:all .3s;cursor:pointer}
+.opinion-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--red);transition:height .4s}
+.opinion-card:hover::before{height:100%}
+.opinion-card:hover{transform:translateY(-4px);box-shadow:0 20px 50px rgba(0,0,0,.08)}
+.opinion-quote{font-family:'Playfair Display',serif;font-size:60px;color:var(--light);line-height:.8;margin-bottom:16px}
+.opinion-card p{font-family:'Playfair Display',serif;font-size:15px;font-style:italic;line-height:1.7;color:var(--mid);margin-bottom:20px}
+.opinion-author{display:flex;align-items:center;gap:12px}
+.opinion-author img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.opinion-author-info h5{font-size:13px;font-weight:700;color:var(--ink)}
+.opinion-author-info span{font-size:10px;color:#999;letter-spacing:.5px}
+
+/* PODCAST */
+.podcast-section{background:var(--paper)}
+.podcast-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.podcast-card{display:grid;grid-template-columns:160px 1fr;gap:0;background:var(--white);transition:transform .3s,box-shadow .3s;cursor:pointer}
+.podcast-card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.08)}
+.podcast-card-thumb{position:relative;overflow:hidden}
+.podcast-card-thumb img{width:160px;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.podcast-card:hover .podcast-card-thumb img{transform:scale(1.06)}
+.podcast-play-btn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.4);opacity:0;transition:opacity .3s}
+.podcast-card:hover .podcast-play-btn{opacity:1}
+.podcast-play-btn span{width:44px;height:44px;background:var(--red);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--white)}
+.podcast-card-body{padding:24px}
+.podcast-card-body .ep-num{font-size:9px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:block}
+.podcast-card-body h4{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:10px}
+.podcast-card-body p{font-size:12px;color:var(--mid);line-height:1.6;margin-bottom:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.podcast-card-body .ep-meta{font-size:10px;color:#999;display:flex;gap:12px}
+
+/* VIDEO SECTION */
+.video-grid{display:grid;grid-template-columns:2fr 1fr;gap:2px}
+.video-hero{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:16/9}
+.video-hero img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.video-hero:hover img{transform:scale(1.04)}
+.video-overlay{position:absolute;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.play-circle{width:72px;height:72px;border:2px solid var(--white);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--white);transition:all .3s}
+.video-hero:hover .play-circle{background:var(--red);border-color:var(--red);transform:scale(1.1)}
+.video-info{position:absolute;bottom:0;left:0;right:0;padding:30px;background:linear-gradient(to top,rgba(0,0,0,.9),transparent)}
+.video-info .tag{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--red);margin-bottom:6px;display:block;text-transform:uppercase}
+.video-info h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);line-height:1.3}
+.video-list{display:flex;flex-direction:column;gap:2px}
+.video-item{display:grid;grid-template-columns:100px 1fr;gap:0;background:var(--ink);cursor:pointer;transition:background .2s;overflow:hidden}
+.video-item:hover{background:#1a1a2a}
+.video-item img{width:100px;height:70px;object-fit:cover;display:block;transition:transform .4s}
+.video-item:hover img{transform:scale(1.08)}
+.video-item-body{padding:10px 14px;display:flex;flex-direction:column;justify-content:center}
+.video-item-body span{font-size:9px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;display:block;margin-bottom:4px}
+.video-item-body h5{font-size:12px;font-weight:500;color:var(--white);line-height:1.4}
+
+/* ABOUT */
+.about-section{background:var(--ink);color:var(--white)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.about-text .label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:block}
+.about-text h2{font-family:'Playfair Display',serif;font-size:clamp(36px,4vw,56px);font-weight:900;line-height:1.1;margin-bottom:24px}
+.about-text p{font-size:15px;line-height:1.8;color:rgba(255,255,255,.65);margin-bottom:16px}
+.about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;padding-top:40px;border-top:1px solid #333}
+.stat-item h3{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:2px;color:var(--gold)}
+.stat-item p{font-size:11px;color:rgba(255,255,255,.5);letter-spacing:1px;text-transform:uppercase}
+.about-image{position:relative}
+.about-image img{width:100%;display:block}
+.about-image-badge{position:absolute;bottom:-20px;right:-20px;background:var(--red);color:var(--white);padding:20px;font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:2px;text-align:center;line-height:1.3}
+.about-image-badge span{display:block;font-size:11px;font-family:'DM Sans',sans-serif;font-weight:400;letter-spacing:1px;margin-top:4px;opacity:.8}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--light)}
+.service-card{background:var(--white);padding:40px;position:relative;overflow:hidden;cursor:pointer;transition:background .3s}
+.service-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:.4s}
+.service-card:hover::after{transform:scaleX(1)}
+.service-card:hover{background:var(--paper)}
+.service-icon{font-size:36px;margin-bottom:20px;display:block}
+.service-card h3{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--ink);margin-bottom:12px}
+.service-card p{font-size:13px;line-height:1.7;color:var(--mid)}
+.service-card .service-link{margin-top:20px;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:6px;text-decoration:none;transition:gap .2s}
+.service-card:hover .service-link{gap:10px}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.blog-card{cursor:pointer;transition:transform .3s}
+.blog-card:hover{transform:translateY(-6px)}
+.blog-card-thumb{overflow:hidden;aspect-ratio:16/10;margin-bottom:20px;position:relative}
+.blog-card-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.blog-card:hover .blog-card-thumb img{transform:scale(1.06)}
+.blog-card-thumb .tag{position:absolute;top:14px;left:14px;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--red);color:var(--white);padding:4px 10px}
+.blog-card h3{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px}
+.blog-card p{font-size:13px;line-height:1.7;color:var(--mid);margin-bottom:14px}
+.blog-card-meta{display:flex;align-items:center;gap:8px}
+.blog-card-meta img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.blog-card-meta span{font-size:11px;color:#999}
+
+/* CONTACT */
+.contact-section{background:var(--light)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.contact-info .label{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--red);margin-bottom:20px;display:block}
+.contact-info h2{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;line-height:1.2;color:var(--ink);margin-bottom:24px}
+.contact-info p{font-size:14px;line-height:1.8;color:var(--mid);margin-bottom:32px}
+.contact-detail{display:flex;align-items:start;gap:14px;margin-bottom:20px}
+.contact-detail .icon{width:40px;height:40px;background:var(--ink);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.contact-detail h5{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--mid);margin-bottom:3px}
+.contact-detail p{font-size:14px;color:var(--ink);margin:0}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group label{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid)}
+.form-group input,.form-group textarea,.form-group select{background:var(--white);border:1.5px solid var(--light);outline:none;padding:12px 16px;font-size:13px;font-family:'DM Sans',sans-serif;color:var(--ink);transition:border-color .2s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--ink)}
+.form-group textarea{resize:none;height:120px}
+.form-submit{background:var(--ink);color:var(--white);border:none;padding:14px 32px;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:background .25s;align-self:flex-start}
+.form-submit:hover{background:var(--red)}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--white);padding:80px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:72px;letter-spacing:4px;margin-bottom:16px;display:block}
+.footer-brand .logo span{color:var(--red)}
+.footer-brand .logo img{height:90px;display:block;opacity:1}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.5);margin-bottom:24px}
+.footer-social{display:flex;gap:8px}
+.footer-social a{width:34px;height:34px;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:all .2s}
+.footer-social a:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #222}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:6px}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-col ul li a::before{content:'→';font-size:10px;opacity:0;transition:.2s;margin-right:-10px}
+.footer-col ul li a:hover::before{opacity:1;margin-right:0}
+.footer-bottom{border-top:1px solid #1a1a2a;padding:24px 0;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{font-size:11px;color:#444;letter-spacing:.5px}
+.footer-bottom nav{display:flex;gap:20px}
+.footer-bottom nav a{font-size:11px;color:#444;text-decoration:none;transition:color .2s}
+.footer-bottom nav a:hover{color:var(--red)}
+
+/* CATEGORIES TICKER */
+.categories-ticker{background:var(--ink);padding:0;border-top:3px solid var(--red);border-bottom:3px solid var(--red);overflow:hidden;position:relative}
+.cat-scroll{display:flex;gap:0;animation:catScroll 25s linear infinite;white-space:nowrap}
+.cat-scroll span{font-family:'Bebas Neue',sans-serif;font-size:15px;letter-spacing:3px;color:rgba(255,255,255,0.8);transition:all .25s;cursor:pointer;flex-shrink:0;padding:14px 28px;border-right:1px solid rgba(255,255,255,0.1)}
+.cat-scroll span:hover{color:var(--red);background:rgba(232,32,12,0.12);letter-spacing:4px}
+.cat-scroll .dot{color:var(--red);font-size:10px;vertical-align:middle;opacity:0.5}
+@keyframes catScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* TICKER */
+.ticker-bar{background:var(--red);color:var(--white);height:36px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:100}
+.ticker-label{background:var(--ink);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;padding:0 20px;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2}
+.ticker-label::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.ticker-content{display:flex;align-items:center;animation:tickerScroll 30s linear infinite;white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden}
+.ticker-content span{font-size:12px;letter-spacing:1px;padding:0 30px;border-right:1px solid rgba(255,255,255,.3)}
+@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* BREAKING NEWS */
+.breaking-badge{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:var(--white);font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 12px;margin-bottom:12px}
+.breaking-dot{width:6px;height:6px;background:var(--white);border-radius:50%;animation:blink 1s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* ENTRANCE ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.95);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+
+/* 3D TILT EFFECT */
+.tilt-3d{transition:transform .4s ease}
+
+/* BACKGROUND ANIMATION */
+.bg-anim{position:relative;overflow:hidden}
+.bg-anim::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(232,32,12,.04) 0%,transparent 70%);border-radius:50%;top:-200px;right:-200px;animation:bgFloat 8s ease-in-out infinite}
+.bg-anim::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(212,160,23,.04) 0%,transparent 70%);border-radius:50%;bottom:-100px;left:-100px;animation:bgFloat 10s ease-in-out infinite reverse}
+@keyframes bgFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .featured-row{grid-template-columns:repeat(2,1fr)}
+  .magazine-grid{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:900px){
+  .container{padding:0 20px}
+  .nav-inner{padding:0 20px;height:70px !important}
+  .nav-logo img{height:50px !important}
+  .nav-logo{margin-left:0}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-right .btn-login, .nav-right .btn-subscribe {display:none}
+  .mobile-menu{top:70px}
+  .hero {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .hero-editorial-wrapper {
+    padding: 40px 20px;
+    border-right: none;
+    border-bottom: 1px solid var(--light);
+  }
+  .hero-editorial-wrapper::after {
+    display: none;
+  }
+  .hero-visual-wrapper {
+    height: 350px;
+  }
+  .articles-layout{grid-template-columns:1fr}
+  .about-grid{grid-template-columns:1fr;gap:40px}
+  .contact-grid{grid-template-columns:1fr;gap:40px}
+  .featured-grid{grid-template-columns:1fr 1fr}
+  .opinion-grid{grid-template-columns:1fr}
+  .podcast-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .blog-grid{grid-template-columns:1fr 1fr}
+  .video-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .featured-grid{grid-template-columns:1fr}
+  .featured-row{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .blog-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .magazine-grid{grid-template-columns:1fr}
+  .podcast-card{grid-template-columns:1fr}
+  .podcast-card-thumb img{width:100%;height:200px}
+  .hero-timeline-btn .label {
+    display: none;
+  }
+  .hero-timelines {
+    gap: 12px;
+    margin-top: 30px;
+  }
+  .ticker-label{font-size:12px;letter-spacing:1.5px;padding:0 12px}
+  .ticker-content span{font-size:11px;padding:0 18px}
+}
+
+/* MICRO INTERACTIONS */
+button,a{transition:all .25s}
+.btn-pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,32,12,.4)}50%{box-shadow:0 0 0 10px rgba(232,32,12,0)}}
+
+/* FLOATING LABEL */
+.float-cta{position:fixed;bottom:30px;right:30px;z-index:400;background:var(--red);color:var(--white);border:none;width:52px;height:52px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(232,32,12,.4);transition:transform .3s,box-shadow .3s}
+.float-cta:hover{transform:scale(1.1) rotate(90deg);box-shadow:0 8px 30px rgba(232,32,12,.5)}
+
+/* TOP PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--red);z-index:9999;transition:width .1s}
+</style>
+</head>
+<body>
+
+
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Float Button -->
+<button class="float-cta" title="Get Started">↑</button>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">BREAKING</div>
+  <div class="ticker-content" id="ticker">
+    <span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+    <span>World Leaders Gather for Climate Summit in Geneva</span>
+    <span>SpaceX Launches 50th Mission of the Year</span>
+    <span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+    <span>Olympic Preparations Intensify in Host City</span>
+    <span>Central Banks Signal Interest Rate Decisions Coming</span>
+    <span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+    <span>World Leaders Gather for Climate Summit in Geneva</span>
+    <span>SpaceX Launches 50th Mission of the Year</span>
+    <span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+    <span>Olympic Preparations Intensify in Host City</span>
+    <span>Central Banks Signal Interest Rate Decisions Coming</span>
+  </div>
+</div>
+
+
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" style="display:inline-block; margin-left:-12px;"><img src="images/stacklylogo.webp" alt="Stackly" style="height:90px; display:block;"></a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="contact.html" class="btn-subscribe">Get Started</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="blog.html">Blog</a>
+  <div class="mobile-menu-actions">
+    <a href="login.html" class="btn-login-mobile">Login</a>
+    <a href="contact.html" class="btn-subscribe-mobile">Get Started</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-editorial-wrapper">
+    <!-- Slide 1 -->
+    <div class="hero-slide active" data-slide="0">
+    <div class="hero-tag">Economy</div>
+      <h1>World Leaders Meet in Historic Summit to Address Global Economic Crisis</h1>
+      <p class="hero-summary">In a bid to stave off mounting inflation and supply disruptions, key delegates convene in Geneva for a series of high-stakes emergency negotiations.</p>
+      <div class="hero-meta-author">By <strong>Sarah Mitchell</strong> &nbsp;·&nbsp; June 8, 2026 &nbsp;·&nbsp; 5 min read</div>
+      <a href="404.html" class="btn-hero-cta">Read Cover Story →</a>
+    </div>
+    <!-- Slide 2 -->
+    <div class="hero-slide" data-slide="1">
+      <span class="hero-tag">Technology</span>
+      <h1>Artificial Intelligence Surpasses Human Performance in Complex Decision Systems</h1>
+      <p class="hero-summary">In a series of landmark benchmark tests, neural networks demonstrate unprecedented synthesis capabilities, sparking conversations on the future of work.</p>
+      <div class="hero-meta-author">By <strong>Marcus Chen</strong> &nbsp;·&nbsp; June 8, 2026 &nbsp;·&nbsp; 6 min read</div>
+      <a href="404.html" class="btn-hero-cta">Read Cover Story →</a>
+    </div>
+    <!-- Slide 3 -->
+    <div class="hero-slide" data-slide="2">
+      <span class="hero-tag">Science & Space</span>
+      <h1>NASA Confirms Water Ice Found in Permanently Shadowed Lunar Craters</h1>
+      <p class="hero-summary">Data returned from deep space probes shows definitive signatures of surface water ice in the Moon's polar regions, opening up new opportunities for lunar base habitation.</p>
+      <div class="hero-meta-author">By <strong>Dr. Ana Rodriguez</strong> &nbsp;·&nbsp; June 7, 2026 &nbsp;·&nbsp; 4 min read</div>
+      <a href="404.html" class="btn-hero-cta">Read Cover Story →</a>
+    </div>
+
+    <!-- Timeline indicators -->
+    <div class="hero-timelines">
+      <div class="hero-timeline-btn active" data-slide="0">
+        <span class="num">01</span>
+        <div class="timeline-meta">
+          <span class="label">Economy</span>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div class="hero-timeline-btn" data-slide="1">
+        <span class="num">02</span>
+        <div class="timeline-meta">
+          <span class="label">Technology</span>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div class="hero-timeline-btn" data-slide="2">
+        <span class="num">03</span>
+        <div class="timeline-meta">
+          <span class="label">Science</span>
+          <div class="progress-track"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual-wrapper">
+    <div class="hero-image-slide active" data-imgslide="0">
+      <img src="images/hero_economy.webp" alt="Global Economy Summit"/>
+      <div class="hero-visual-overlay"></div>
+    </div>
+    <div class="hero-image-slide" data-imgslide="1">
+      <img src="images/hero_technology.webp" alt="AI Technology Innovation"/>
+      <div class="hero-visual-overlay"></div>
+    </div>
+    <div class="hero-image-slide" data-imgslide="2">
+      <img src="images/hero_space.webp" alt="NASA Lunar Discovery"/>
+      <div class="hero-visual-overlay"></div>
+    </div>
+    <div class="hero-image-slide" data-imgslide="3">
+      <img src="images/hero_breaking.webp" alt="Breaking News Cityscape"/>
+      <div class="hero-visual-overlay"></div>
+    </div>
+    <div class="hero-image-slide" data-imgslide="4">
+      <img src="images/hero_environment.webp" alt="Climate Environment News"/>
+      <div class="hero-visual-overlay"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<div class="categories-ticker">
+  <div class="cat-scroll" id="catScroll">
+    <span>Politics</span><span class="dot">●</span>
+    <span>Technology</span><span class="dot">●</span>
+    <span>Business</span><span class="dot">●</span>
+    <span>Science</span><span class="dot">●</span>
+    <span>Culture</span><span class="dot">●</span>
+    <span>Sports</span><span class="dot">●</span>
+    <span>Health</span><span class="dot">●</span>
+    <span>Environment</span><span class="dot">●</span>
+    <span>Education</span><span class="dot">●</span>
+    <span>World</span><span class="dot">●</span>
+    <span>Opinion</span><span class="dot">●</span>
+    <span>Podcast</span><span class="dot">●</span>
+    <!-- duplicate for seamless loop -->
+    <span>Politics</span><span class="dot">●</span>
+    <span>Technology</span><span class="dot">●</span>
+    <span>Business</span><span class="dot">●</span>
+    <span>Science</span><span class="dot">●</span>
+    <span>Culture</span><span class="dot">●</span>
+    <span>Sports</span><span class="dot">●</span>
+    <span>Health</span><span class="dot">●</span>
+    <span>Environment</span><span class="dot">●</span>
+    <span>Education</span><span class="dot">●</span>
+    <span>World</span><span class="dot">●</span>
+    <span>Opinion</span><span class="dot">●</span>
+    <span>Podcast</span><span class="dot">●</span>
+  </div>
+</div>
+
+<!-- FEATURED SECTION -->
+<section id="features" style="padding:80px 0;background:var(--paper)" class="bg-anim">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Featured Stories</h2>
+      <div class="section-line"></div>
+      <a href="404.html" class="section-more">View All →</a>
+    </div>
+
+    <div class="featured-grid">
+      <div class="featured-card tilt-3d reveal">
+        <img src="images/07.webp"
+             onerror="this.src='images/08.webp'" alt="Feature 1"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body">
+          <span class="tag">Politics</span>
+          <h3>Senate Passes Landmark Infrastructure Bill After Months of Negotiations</h3>
+          <div class="meta">Mar 14, 2026 · 4 min read</div>
+        </div>
+      </div>
+      <div class="featured-card tilt-3d reveal delay-2">
+        <img src="images/09.webp"
+             onerror="this.src='images/10.webp'" alt="Feature 2"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body">
+          <span class="tag">Technology</span>
+          <h3>Quantum Computing Breakthrough Could Revolutionize Drug Discovery</h3>
+          <div class="meta">Jun 2, 2026 · 6 min read</div>
+        </div>
+      </div>
+      <div class="featured-card tilt-3d reveal delay-3">
+        <img src="images/11.webp"
+             onerror="this.src='images/08.webp'" alt="Feature 3"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body">
+          <span class="tag">Science</span>
+          <h3>Scientists Discover New Species of Deep Sea Creatures in Pacific Trenches</h3>
+          <div class="meta">May 28, 2026 · 3 min read</div>
+        </div>
+      </div>
+    </div>
+    <div class="featured-row" style="margin-top:2px">
+      <div class="featured-card tilt-3d reveal" style="aspect-ratio:16/9">
+        <img src="images/12.webp"
+             onerror="this.src='images/13.webp'" alt="Feature 4"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body"><span class="tag">Health</span><h3>New Study Links Exercise to Significant Reduction in Alzheimer's Risk</h3></div>
+      </div>
+      <div class="featured-card tilt-3d reveal delay-1" style="aspect-ratio:16/9">
+        <img src="images/14.webp"
+             onerror="this.src='images/15.webp'" alt="Feature 5"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body"><span class="tag">Business</span><h3>Global Supply Chains Stabilize as Trade Agreements Take Effect</h3></div>
+      </div>
+      <div class="featured-card tilt-3d reveal delay-2" style="aspect-ratio:16/9">
+        <img src="images/16.webp"
+             onerror="this.src='images/17.webp'" alt="Feature 6"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body"><span class="tag">Culture</span><h3>Cannes Film Festival 2026: Top Picks and Must-See Screenings</h3></div>
+      </div>
+      <div class="featured-card tilt-3d reveal delay-3" style="aspect-ratio:16/9">
+        <img src="images/18.webp"
+             onerror="this.src='images/19.webp'" alt="Feature 7"/>
+        <div class="featured-card-overlay"></div>
+        <div class="featured-card-body"><span class="tag">Tech</span><h3>Open Source AI Models Gaining Ground Against Proprietary Systems</h3></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES + SIDEBAR -->
+<section class="articles-section" style="padding:80px 0">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Latest News</h2>
+      <div class="section-line"></div>
+      <a href="404.html" class="section-more">All Articles →</a>
+    </div>
+    <div class="articles-layout">
+      <div class="article-list">
+        <!-- Article items -->
+        <div class="article-item reveal">
+          <img src="images/20.webp"
+               onerror="this.src='images/21.webp'" alt="Article 1"/>
+          <div class="article-item-body">
+            <span class="article-item-tag">Economy</span>
+            <h4>Federal Reserve Signals Pause in Rate Hike Cycle as Inflation Eases</h4>
+            <p>After 18 months of aggressive rate increases, the Fed suggests a more cautious approach may be warranted given recent cooling in price pressures and a resilient labor market.</p>
+            <div class="article-item-meta">By James Wilson · 45 min ago · 7 min read</div>
+          </div>
+        </div>
+        <div class="article-item reveal">
+          <img src="images/22.webp"
+               onerror="this.src='images/23.webp'" alt="Article 2"/>
+          <div class="article-item-body">
+            <span class="article-item-tag">Environment</span>
+            <h4>Amazon Rainforest Deforestation Falls to 15-Year Low, Brazil Reports</h4>
+            <p>New satellite data confirms a dramatic 65% reduction in illegal clearing, attributing the decline to stricter enforcement and expanded indigenous land protection programs.</p>
+            <div class="article-item-meta">By Ana Rodriguez · 2 hr ago · 5 min read</div>
+          </div>
+        </div>
+        <div class="article-item reveal">
+          <img src="images/24.webp"
+               onerror="this.src='images/25.webp'" alt="Article 3"/>
+          <div class="article-item-body">
+            <span class="article-item-tag">Technology</span>
+            <h4>Apple Unveils Revolutionary Mixed Reality Headset at Worldwide Developers Conference</h4>
+            <p>The long-anticipated device promises to blend digital and physical worlds seamlessly, with an 8-hour battery life and advanced hand-tracking capabilities.</p>
+            <div class="article-item-meta">By Tech Desk · 3 hr ago · 8 min read</div>
+          </div>
+        </div>
+        <div class="article-item reveal">
+          <img src="images/26.webp"
+               onerror="this.src='images/27.webp'" alt="Article 4"/>
+          <div class="article-item-body">
+            <span class="article-item-tag">Health</span>
+            <h4>mRNA Vaccine Technology Adapted for Cancer Treatment Shows 90% Efficacy in Trials</h4>
+            <p>Building on pandemic-era breakthroughs, researchers have developed personalized cancer vaccines that target individual tumor mutations with remarkable precision.</p>
+            <div class="article-item-meta">By Dr. Chen Wei · 5 hr ago · 10 min read</div>
+          </div>
+        </div>
+        <div class="article-item reveal">
+          <img src="images/28.webp"
+               onerror="this.src='images/29.webp'" alt="Article 5"/>
+          <div class="article-item-body">
+            <span class="article-item-tag">Sports</span>
+            <h4>FIFA Announces Expanded 48-Team World Cup Format to Boost Global Participation</h4>
+            <p>The governing body reveals comprehensive plans for the 2030 tournament, including matches spanning three continents for the centenary celebration.</p>
+            <div class="article-item-meta">By Sports Desk · 6 hr ago · 4 min read</div>
+          </div>
+        </div>
+        <div class="article-item reveal">
+          <img src="images/30.webp"
+               onerror="this.src='images/31.webp'" alt="Article 6"/>
+          <div class="article-item-body">
+            <span class="article-item-tag">Education</span>
+            <h4>UNESCO Report: Digital Literacy Gap Widens Between Developed and Developing Nations</h4>
+            <p>The annual global education index highlights growing disparities in technology access, calling for urgent international cooperation to bridge the digital divide.</p>
+            <div class="article-item-meta">By Elena Foster · 8 hr ago · 6 min read</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-widget reveal">
+          <h3 class="widget-title">Trending Now</h3>
+          <div class="trending-list">
+            <div class="trending-item">
+              <span class="trending-num">01</span>
+              <div class="trending-body">
+                <h5>Elon Musk's X Platform Reaches 1 Billion Daily Active Users</h5>
+                <span>Business · 1.2M reads</span>
+              </div>
+            </div>
+            <div class="trending-item">
+              <span class="trending-num">02</span>
+              <div class="trending-body">
+                <h5>Scientists Develop First Working Brain-Computer Interface for Paralyzed Patients</h5>
+                <span>Science · 980K reads</span>
+              </div>
+            </div>
+            <div class="trending-item">
+              <span class="trending-num">03</span>
+              <div class="trending-body">
+                <h5>Taylor Swift Announces World Tour Dates for 2026</h5>
+                <span>Culture · 875K reads</span>
+              </div>
+            </div>
+            <div class="trending-item">
+              <span class="trending-num">04</span>
+              <div class="trending-body">
+                <h5>Ukraine Peace Talks Resume in Vienna After Two-Year Hiatus</h5>
+                <span>World · 760K reads</span>
+              </div>
+            </div>
+            <div class="trending-item">
+              <span class="trending-num">05</span>
+              <div class="trending-body">
+                <h5>India Becomes Third Nation to Land Spacecraft on Mars</h5>
+                <span>Science · 695K reads</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="sidebar-widget newsletter-box reveal">
+          <h3>Stay Informed</h3>
+          <p>Get the most important stories delivered to your inbox every morning — completely free.</p>
+          <div class="newsletter-input">
+            <input type="email" placeholder="Your email address"/>
+            <button>Join</button>
+          </div>
+        </div>
+        <div class="sidebar-widget reveal">
+          <h3 class="widget-title">Popular Tags</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Politics</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">AI & Tech</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Climate</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Economy</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Space</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Health</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Culture</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Opinion</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Sports</span>
+            <span style="font-size:11px;padding:5px 12px;border:1px solid var(--light);cursor:pointer;transition:all .2s" onmouseover="this.style.background='var(--ink)';this.style.color='white'" onmouseout="this.style.background='';this.style.color=''">Education</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- MAGAZINE SECTION -->
+<section style="padding:80px 0;background:var(--ink)">
+  <div class="container">
+    <div class="section-header reveal" style="--line-color:#333">
+      <h2 class="section-title" style="color:var(--white)">Magazine</h2>
+      <div class="section-line" style="background:#333"></div>
+      <a href="404.html" class="section-more">All Issues →</a>
+    </div>
+    <div class="magazine-grid reveal-scale">
+      <div class="mag-card tall">
+        <img src="images/32.webp"
+             onerror="this.src='images/33.webp'" alt="Mag 1"/>
+        <div class="mag-card-overlay"></div>
+        <div class="mag-card-body">
+          <span class="issue">Cover Story · June 2026</span>
+          <h3>The New Frontier: How Humanity Prepares for Life Beyond Earth</h3>
+          <p>From orbital stations to Martian colonies, the race to become a multi-planetary species is accelerating faster than anyone imagined possible just a decade ago.</p>
+          <a href="404.html" class="mag-read-btn">Read Feature →</a>
+        </div>
+      </div>
+      <div class="mag-card">
+        <img src="images/34.webp"
+             onerror="this.src='images/35.webp'" alt="Mag 2"/>
+        <div class="mag-card-overlay"></div>
+        <div class="mag-card-body">
+          <span class="issue">Politics</span>
+          <h3>Democracy Under Strain: A Global Reckoning</h3>
+          <p>As authoritarian movements gain ground, what does it mean for the world order?</p>
+          <a href="404.html" class="mag-read-btn">Read →</a>
+        </div>
+      </div>
+      <div class="mag-card">
+        <img src="images/36.webp"
+             onerror="this.src='images/37.webp'" alt="Mag 3"/>
+        <div class="mag-card-overlay"></div>
+        <div class="mag-card-body">
+          <span class="issue">Innovation</span>
+          <h3>Inside the Lab That's Building Tomorrow's Chips</h3>
+          <p>A rare inside look at TSMC's most secretive fabrication facility.</p>
+          <a href="404.html" class="mag-read-btn">Read →</a>
+        </div>
+      </div>
+      <div class="mag-card">
+        <img src="images/38.webp"
+             onerror="this.src='images/39.webp'" alt="Mag 4"/>
+        <div class="mag-card-overlay"></div>
+        <div class="mag-card-body">
+          <span class="issue">Environment</span>
+          <h3>The Forests That Could Save Us All</h3>
+          <p>Ancient forests hold the key to reversing climate change — if we act now.</p>
+          <a href="404.html" class="mag-read-btn">Read →</a>
+        </div>
+      </div>
+      <div class="mag-card">
+        <img src="images/40.webp"
+             onerror="this.src='images/41.webp'" alt="Mag 5"/>
+        <div class="mag-card-overlay"></div>
+        <div class="mag-card-body">
+          <span class="issue">Culture</span>
+          <h3>The New Renaissance: Art in the Age of AI</h3>
+          <p>Exploring whether AI creation is art — and what that means for human artists.</p>
+          <a href="404.html" class="mag-read-btn">Read →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OPINION SECTION -->
+<section style="padding:80px 0;background:var(--paper)" class="bg-anim">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Opinion & Analysis</h2>
+      <div class="section-line"></div>
+      <a href="404.html" class="section-more">All Columns →</a>
+    </div>
+    <div class="opinion-grid">
+      <div class="opinion-card reveal">
+        <div class="opinion-quote">"</div>
+        <p>The global south is no longer content to watch as climate negotiations continue to favor wealthy nations. The time for equitable action is now — not in another decade.</p>
+        <div class="opinion-author">
+          <img src="images/42.webp" alt="Author"/>
+          <div class="opinion-author-info">
+            <h5>Amara Diallo</h5>
+            <span>Climate Policy Analyst</span>
+          </div>
+        </div>
+      </div>
+      <div class="opinion-card reveal delay-2">
+        <div class="opinion-quote">"</div>
+        <p>Silicon Valley's latest AI arms race isn't about innovation — it's about control. We need to have an honest conversation about who benefits when intelligence becomes infrastructure.</p>
+        <div class="opinion-author">
+          <img src="images/43.webp" alt="Author"/>
+          <div class="opinion-author-info">
+            <h5>Marcus Chen</h5>
+            <span>Tech Policy Editor</span>
+          </div>
+        </div>
+      </div>
+      <div class="opinion-card reveal delay-4">
+        <div class="opinion-quote">"</div>
+        <p>Democracy is not a destination — it is a daily practice. Every generation must choose it anew, in the face of forces that would make submission seem like stability.</p>
+        <div class="opinion-author">
+          <img src="images/44.webp" alt="Author"/>
+          <div class="opinion-author-info">
+            <h5>Elena Vasquez</h5>
+            <span>Political Correspondent</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST SECTION -->
+<section class="podcast-section" style="padding:80px 0">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Podcast</h2>
+      <div class="section-line"></div>
+      <a href="404.html" class="section-more">All Episodes →</a>
+    </div>
+    <div class="podcast-grid">
+      <div class="podcast-card reveal">
+        <div class="podcast-card-thumb">
+          <img src="images/45.webp"
+               onerror="this.src='images/46.webp'" alt="Podcast 1"/>
+          <div class="podcast-play-btn"><span>▶</span></div>
+        </div>
+        <div class="podcast-card-body">
+          <span class="ep-num">Episode 241</span>
+          <h4>The Hidden Economy of Dark Patterns: How Tech Manipulates Your Choices</h4>
+          <p>We dig into the psychology behind addictive app design and speak with former engineers who helped build these systems — and now regret it.</p>
+          <div class="ep-meta"><span>⏱ 52 min</span><span>Jun 7, 2026</span></div>
+        </div>
+      </div>
+      <div class="podcast-card reveal delay-2">
+        <div class="podcast-card-thumb">
+          <img src="images/47.webp"
+               onerror="this.src='images/48.webp'" alt="Podcast 2"/>
+          <div class="podcast-play-btn"><span>▶</span></div>
+        </div>
+        <div class="podcast-card-body">
+          <span class="ep-num">Episode 240</span>
+          <h4>Water Wars: The Resource Conflict That Could Define the 21st Century</h4>
+          <p>With aquifers running dry across three continents, geopolitical experts outline the flashpoints most likely to spark conflict over fresh water access.</p>
+          <div class="ep-meta"><span>⏱ 68 min</span><span>Jun 3, 2026</span></div>
+        </div>
+      </div>
+      <div class="podcast-card reveal delay-3">
+        <div class="podcast-card-thumb">
+          <img src="images/49.webp"
+               onerror="this.src='images/50.webp'" alt="Podcast 3"/>
+          <div class="podcast-play-btn"><span>▶</span></div>
+        </div>
+        <div class="podcast-card-body">
+          <span class="ep-num">Episode 239</span>
+          <h4>Inside the Algorithm: How News Feeds Decide What You Believe</h4>
+          <p>A media researcher joins us to explain how content recommendation systems have fundamentally altered our collective sense of reality.</p>
+          <div class="ep-meta"><span>⏱ 44 min</span><span>May 28, 2026</span></div>
+        </div>
+      </div>
+      <div class="podcast-card reveal delay-4">
+        <div class="podcast-card-thumb">
+          <img src="images/51.webp"
+               onerror="this.src='images/52.webp'" alt="Podcast 4"/>
+          <div class="podcast-play-btn"><span>▶</span></div>
+        </div>
+        <div class="podcast-card-body">
+          <span class="ep-num">Episode 238</span>
+          <h4>The Future of Money: Central Bank Digital Currencies Explained</h4>
+          <p>From China's e-yuan to the digital euro, we examine what CBDCs mean for financial privacy, freedom, and the global monetary system.</p>
+          <div class="ep-meta"><span>⏱ 61 min</span><span>May 21, 2026</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section style="padding:80px 0;background:var(--ink)">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title" style="color:var(--white)">Video</h2>
+      <div class="section-line" style="background:#333"></div>
+      <a href="404.html" class="section-more">Watch More →</a>
+    </div>
+    <div class="video-grid reveal-scale">
+      <div class="video-hero">
+        <img src="images/53.webp"
+             onerror="this.src='images/54.webp'" alt="Video Hero"/>
+        <div class="video-overlay">
+          <div class="play-circle">▶</div>
+        </div>
+        <div class="video-info">
+          <span class="tag">Documentary</span>
+          <h3>Earth's Last Glaciers: A Race Against Time — Full Documentary</h3>
+        </div>
+      </div>
+      <div class="video-list">
+        <div class="video-item">
+          <img src="images/55.webp" alt="V1"/>
+          <div class="video-item-body"><span>Tech</span><h5>Inside Meta's $10 Billion Metaverse Bet</h5></div>
+        </div>
+        <div class="video-item">
+          <img src="images/56.webp" alt="V2"/>
+          <div class="video-item-body"><span>World</span><h5>The New Silk Road: China's Infrastructure Push</h5></div>
+        </div>
+        <div class="video-item">
+          <img src="images/57.webp" alt="V3"/>
+          <div class="video-item-body"><span>Culture</span><h5>Rethinking the City: Urban Design Revolution</h5></div>
+        </div>
+        <div class="video-item">
+          <img src="images/58.webp" alt="V4"/>
+          <div class="video-item-body"><span>Science</span><h5>Lab-Grown Organs: The Next Transplant Revolution</h5></div>
+        </div>
+        <div class="video-item">
+          <img src="images/59.webp" alt="V5"/>
+          <div class="video-item-body"><span>Economy</span><h5>The Great Automation: Who Really Loses Jobs to AI?</h5></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section" style="padding:100px 0">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal-left">
+        <span class="label">About Nexus</span>
+        <h2>Journalism That<br/>Drives<br/>The World Forward</h2>
+        <p>Since 2001, NEXUS has been at the forefront of independent journalism — committed to accuracy, depth, and the belief that an informed public is the foundation of a functioning democracy.</p>
+        <p>We cover the stories that matter most: from the corridors of power to the frontlines of climate change, from Silicon Valley to the streets of cities around the world.</p>
+        <div class="about-stats">
+          <div class="stat-item">
+            <h3>50M+</h3>
+            <p>Monthly Readers</p>
+          </div>
+          <div class="stat-item">
+            <h3>180+</h3>
+            <p>Countries Reached</p>
+          </div>
+          <div class="stat-item">
+            <h3>320+</h3>
+            <p>Journalists Worldwide</p>
+          </div>
+        </div>
+      </div>
+      <div class="about-image reveal-right">
+        <img src="images/60.webp"
+             onerror="this.src='images/61.webp'" alt="About Nexus" style="width:100%;display:block"/>
+        <div class="about-image-badge">
+          25+<span>Years of<br/>Excellence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" style="padding:80px 0;background:var(--paper)">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Our Services</h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <span class="service-icon">📰</span>
+        <h3>Breaking News</h3>
+        <p>24/7 coverage of the world's most important developments, delivered as they happen with verified facts and expert context.</p>
+        <a href="services.html" class="service-link">Learn More <span>→</span></a>
+      </div>
+      <div class="service-card reveal delay-1">
+        <span class="service-icon">🎙️</span>
+        <h3>In-Depth Podcasts</h3>
+        <p>Weekly long-form conversations with policymakers, scientists, and thought leaders exploring the forces shaping our world.</p>
+        <a href="404.html" class="service-link">Listen Now <span>→</span></a>
+      </div>
+      <div class="service-card reveal delay-2">
+        <span class="service-icon">📊</span>
+        <h3>Data Journalism</h3>
+        <p>Complex stories told through interactive data visualizations and infographics that make difficult topics accessible and engaging.</p>
+        <a href="404.html" class="service-link">Explore Data <span>→</span></a>
+      </div>
+      <div class="service-card reveal delay-3">
+        <span class="service-icon">🎬</span>
+        <h3>Video Documentaries</h3>
+        <p>Award-winning documentary films and short-form video journalism that takes you to the heart of the world's defining stories.</p>
+        <a href="404.html" class="service-link">Watch Now <span>→</span></a>
+      </div>
+      <div class="service-card reveal delay-4">
+        <span class="service-icon">📱</span>
+        <h3>Digital Magazine</h3>
+        <p>Monthly magazine editions featuring long-read investigations, profiles, and analysis crafted by our best writers and editors.</p>
+        <a href="404.html" class="service-link">Get Started <span>→</span></a>
+      </div>
+      <div class="service-card reveal delay-5">
+        <span class="service-icon">🌐</span>
+        <h3>Translation & Global</h3>
+        <p>Our content is available in 14 languages, ensuring that critical journalism reaches audiences regardless of linguistic barriers.</p>
+        <a href="404.html" class="service-link">View Languages <span>→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG SECTION -->
+<section id="blog" style="padding:80px 0;background:var(--white)">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">From The Blog</h2>
+      <div class="section-line"></div>
+       <a href="404.html" class="section-more">All Posts →</a>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-card-thumb">
+          <img src="images/62.webp"
+               onerror="this.src='images/63.webp'" alt="Blog 1"/>
+          <div class="tag">Journalism</div>
+        </div>
+        <h3>How We Verified the Most Complex Story of the Year</h3>
+        <p>A behind-the-scenes look at the six-month investigation into offshore tax structures that took down three cabinet ministers.</p>
+        <div class="blog-card-meta">
+          <img src="images/64.webp" alt="Author"/>
+          <span>David Park · May 30, 2026</span>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-2">
+        <div class="blog-card-thumb">
+          <img src="images/65.webp"
+               onerror="this.src='images/66.webp'" alt="Blog 2"/>
+          <div class="tag">Media</div>
+        </div>
+        <h3>The Death of the Scoop: What Instant News Means for Journalism</h3>
+        <p>As every phone becomes a camera and every citizen a reporter, we examine whether the traditional news scoop still has a place in modern media.</p>
+        <div class="blog-card-meta">
+          <img src="images/67.webp" alt="Author"/>
+          <span>Rachel Kim · May 22, 2026</span>
+        </div>
+      </div>
+      <div class="blog-card reveal delay-4">
+        <div class="blog-card-thumb">
+          <img src="images/68.webp"
+               onerror="this.src='images/08.webp'" alt="Blog 3"/>
+          <div class="tag">Opinion</div>
+        </div>
+        <h3>Why Local Newspapers Still Matter More Than You Think</h3>
+        <p>Despite the decline of print, community journalism continues to serve as the essential watchdog for municipal government and local accountability.</p>
+        <div class="blog-card-meta">
+          <img src="images/69.webp" alt="Author"/>
+          <span>Thomas Green · May 15, 2026</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section" style="padding:80px 0">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <span class="label">Get In Touch</span>
+        <h2>Let's Start a Conversation</h2>
+        <p>Whether you have a news tip, advertising inquiry, or just want to share feedback — we're always listening. Real people read every message.</p>
+        <div class="contact-detail">
+          <div class="icon">✉</div>
+          <div>
+            <h5>Email</h5>
+            <p>editorial@nexusnews.com</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">📍</div>
+          <div>
+            <h5>Headquarters</h5>
+            <p>245 West 17th Street, New York, NY 10011</p>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <div class="icon">📞</div>
+          <div>
+            <h5>Newsroom</h5>
+            <p>+1 (310) 555-0199</p>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" placeholder="John"/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" placeholder="Doe"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="john@example.com"/>
+        </div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>News Tip</option>
+            <option>Advertising</option>
+            <option>Partnership</option>
+            <option>General Inquiry</option>
+            <option>Press Inquiry</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea placeholder="Tell us more about your inquiry..."></textarea>
+        </div>
+        <button class="form-submit btn-pulse">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand reveal-left">
+        <span class="logo" style="display:inline-block;"><img src="images/stacklylogo-dark.webp" alt="Stackly" style="height:90px; display:block;"></span>
+        <p>NEXUS is an independent media organization committed to rigorous, fearless journalism. We believe in a future where truth is not a commodity and every voice deserves to be heard.</p>
+        <div class="footer-social">
+          <a href="404.html">𝕏</a>
+          <a href="404.html">f</a>
+          <a href="404.html">in</a>
+          <a href="404.html">▶</a>
+          <a href="404.html">📸</a>
+        </div>
+      </div>
+      <div class="footer-col reveal delay-1">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="404.html">World News</a></li>
+          <li><a href="404.html">Politics</a></li>
+          <li><a href="404.html">Technology</a></li>
+          <li><a href="404.html">Business</a></li>
+          <li><a href="404.html">Science</a></li>
+          <li><a href="404.html">Health</a></li>
+          <li><a href="404.html">Culture</a></li>
+          <li><a href="404.html">Sports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal delay-2">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="404.html">About Us</a></li>
+          <li><a href="404.html">Our Team</a></li>
+          <li><a href="404.html">Careers</a></li>
+          <li><a href="404.html">Advertise</a></li>
+          <li><a href="404.html">Press Room</a></li>
+          <li><a href="404.html">Ethics Policy</a></li>
+          <li><a href="404.html">Corrections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal delay-3">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="404.html">Free Newsletter</a></li>
+          <li><a href="404.html">Digital Access</a></li>
+          <li><a href="404.html">Print Edition</a></li>
+          <li><a href="404.html">Student Offer</a></li>
+          <li><a href="404.html">Group Subscriptions</a></li>
+        </ul>
+        <div style="margin-top:24px">
+          <p style="font-size:11px;color:#555;margin-bottom:8px">Download Our App</p>
+          <div style="display:flex;gap:8px">
+            <a href="404.html" style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.5);border:1px solid #333;padding:6px 10px;text-decoration:none;transition:all .2s" onmouseover="this.style.background='#333'" onmouseout="this.style.background=''">App Store</a>
+            <a href="404.html" style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.5);border:1px solid #333;padding:6px 10px;text-decoration:none;transition:all .2s" onmouseover="this.style.background='#333'" onmouseout="this.style.background=''">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NEXUS Media Group. All rights reserved.</p>
+      <nav>
+        <a href="404.html">Privacy Policy</a>
+        <a href="404.html">Terms of Use</a>
+        <a href="404.html">Cookie Settings</a>
+        <a href="404.html">Sitemap</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.body.classList.add('loaded'), 2000);
+});
+
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.featured-card,.article-item,.blog-card,.podcast-card,.hero-timeline-btn').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor = 'var(--red)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.borderColor = 'var(--red)';
+  });
+});
+
+// Scroll progress
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  bar.style.width = pct + '%';
+  // Navbar shadow
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hamburger
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  const isOpen = menu.classList.toggle('open');
+  document.documentElement.classList.toggle('menu-open', isOpen);
+  document.body.classList.toggle('menu-open', isOpen);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  ham.classList.remove('open');
+  menu.classList.remove('open');
+  document.documentElement.classList.remove('menu-open');
+  document.body.classList.remove('menu-open');
+}));
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// Tab switching
+function switchTab(el) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// 3D tilt
+document.querySelectorAll('.tilt-3d').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+  });
+});
+
+// Float button scroll to top
+document.querySelector('.float-cta').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// Newsletter micro-interaction
+document.querySelector('.newsletter-input button').addEventListener('click', function() {
+  const input = this.previousElementSibling;
+  if(input.value.includes('@')) {
+    this.textContent = '✓ Done!';
+    this.style.background = '#27ae60';
+    input.value = '';
+    setTimeout(() => { this.textContent = 'Join'; this.style.background = ''; }, 2500);
+  } else {
+    input.style.borderBottom = '2px solid var(--red)';
+    input.placeholder = 'Valid email please!';
+    setTimeout(() => { input.style.borderBottom = ''; input.placeholder = 'Your email address'; }, 2000);
+  }
+});
+
+// Form submit
+const form = document.querySelector('.contact-form');
+const formInputs = form ? form.querySelectorAll('input, textarea, select') : [];
+
+function isValidContactForm() {
+  let allFilled = true;
+  formInputs.forEach((el, index) => {
+    const val = (el.value || '').trim();
+    
+    const isNameField = (index === 0 || index === 1);
+    const hasNumeric = isNameField && /[0-9]/.test(val);
+    
+    if (hasNumeric) {
+      allFilled = false;
+      el.style.borderColor = 'var(--red)';
+      let errorSpan = el.parentNode.querySelector('.name-error-msg');
+      if (!errorSpan) {
+        errorSpan = document.createElement('span');
+        errorSpan.className = 'name-error-msg';
+        errorSpan.style.color = 'var(--red)';
+        errorSpan.style.fontSize = '10px';
+        errorSpan.style.fontWeight = '700';
+        errorSpan.style.letterSpacing = '1px';
+        errorSpan.style.marginTop = '4px';
+        errorSpan.style.display = 'block';
+        errorSpan.textContent = 'use alpha only';
+        el.parentNode.appendChild(errorSpan);
+      } else {
+        errorSpan.style.display = 'block';
+      }
+    }
+    
+    if (!val) {
+      allFilled = false;
+      el.style.borderColor = 'var(--red)';
+    } else if (!hasNumeric) {
+      if (isNameField) {
+        let errorSpan = el.parentNode.querySelector('.name-error-msg');
+        if (errorSpan) errorSpan.style.display = 'none';
+      }
+      el.style.borderColor = '';
+    }
+  });
+  return allFilled;
+}
+
+if (form) {
+  formInputs.forEach((el, index) => {
+    const isNameField = (index === 0 || index === 1);
+    
+    el.addEventListener('input', () => {
+      const val = el.value || '';
+      
+      if (isNameField) {
+        let errorSpan = el.parentNode.querySelector('.name-error-msg');
+        if (!errorSpan) {
+          errorSpan = document.createElement('span');
+          errorSpan.className = 'name-error-msg';
+          errorSpan.style.color = 'var(--red)';
+          errorSpan.style.fontSize = '10px';
+          errorSpan.style.fontWeight = '700';
+          errorSpan.style.letterSpacing = '1px';
+          errorSpan.style.marginTop = '4px';
+          errorSpan.style.display = 'none';
+          errorSpan.textContent = 'use alpha only';
+          el.parentNode.appendChild(errorSpan);
+        }
+        
+        if (/[0-9]/.test(val)) {
+          el.value = val.replace(/[0-9]/g, '');
+          el.style.borderColor = 'var(--red)';
+          errorSpan.style.display = 'block';
+          
+          if (el.timeoutId) clearTimeout(el.timeoutId);
+          el.timeoutId = setTimeout(() => {
+            if (!/[0-9]/.test(el.value)) {
+              errorSpan.style.display = 'none';
+              if (el.value.trim()) {
+                el.style.borderColor = '';
+              }
+            }
+          }, 2000);
+        } else {
+          errorSpan.style.display = 'none';
+          if (val.trim()) {
+            el.style.borderColor = '';
+          }
+        }
+      } else {
+        if (val.trim()) {
+          el.style.borderColor = '';
+        }
+      }
+    });
+  });
+}
+
+document.querySelector('.form-submit').addEventListener('click', function(e) {
+  e.preventDefault();
+  if (!isValidContactForm()) return;
+  window.location.href = '404.html';
+});
+
+// Redesigned Hero Carousel Logic
+let heroActiveIndex = 0;
+const heroSlideDuration = 6000;
+let heroElapsed = 0;
+let heroLastTime = Date.now();
+let heroIsPaused = false;
+
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroTimelineBtns = document.querySelectorAll('.hero-timeline-btn');
+
+function heroGoToSlide(index) {
+  heroElapsed = 0;
+  heroActiveIndex = index;
+  
+  document.querySelectorAll('.hero-timeline-btn .progress-fill').forEach(fill => {
+    fill.style.width = '0%';
+  });
+  
+  heroSlides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === heroActiveIndex);
+  });
+  heroTimelineBtns.forEach((btn, i) => {
+    btn.classList.toggle('active', i === heroActiveIndex);
+  });
+}
+
+function heroNextSlide() {
+  let next = heroActiveIndex + 1;
+  if (next >= heroSlides.length) {
+    next = 0;
+  }
+  heroGoToSlide(next);
+}
+
+heroTimelineBtns.forEach((btn, i) => {
+  btn.addEventListener('click', () => {
+    heroGoToSlide(i);
+  });
+});
+
+const heroSection = document.getElementById('home');
+if (heroSection) {
+  heroSection.addEventListener('mouseenter', () => {
+    heroIsPaused = true;
+  });
+  heroSection.addEventListener('mouseleave', () => {
+    heroIsPaused = false;
+    heroLastTime = Date.now();
+  });
+}
+
+function heroUpdateProgress() {
+  const now = Date.now();
+  const delta = now - heroLastTime;
+  heroLastTime = now;
+  
+  if (!heroIsPaused) {
+    heroElapsed += delta;
+    const activeFill = document.querySelector('.hero-timeline-btn.active .progress-fill');
+    if (activeFill) {
+      const pct = Math.min((heroElapsed / heroSlideDuration) * 100, 100);
+      activeFill.style.width = pct + '%';
+    }
+    
+    if (heroElapsed >= heroSlideDuration) {
+      heroElapsed = 0;
+      heroNextSlide();
+    }
+  }
+  
+  requestAnimationFrame(heroUpdateProgress);
+}
+
+requestAnimationFrame(heroUpdateProgress);
+
+// ═══════════════════════════════════════════════════
+// INDEPENDENT IMAGE CAROUSEL — 3 Second Auto-Cycle
+// ═══════════════════════════════════════════════════
+(function() {
+  const imgSlides = document.querySelectorAll('.hero-image-slide[data-imgslide]');
+  if (imgSlides.length === 0) return;
+
+  let currentImg = 0;
+  const totalImgs = imgSlides.length;
+  const IMAGE_INTERVAL = 3000; // 3 seconds
+  let imgTimer = null;
+  let isPausedImg = false;
+
+  // Initial state — first slide active
+  imgSlides.forEach((slide, i) => {
+    if (i === 0) {
+      slide.classList.add('active');
+      slide.style.opacity = '1';
+      slide.style.zIndex = '2';
+    } else {
+      slide.classList.remove('active');
+      slide.style.opacity = '0';
+      slide.style.zIndex = '1';
+    }
+  });
+
+  function transitionToImage(nextIndex) {
+    const current = imgSlides[currentImg];
+    const next = imgSlides[nextIndex];
+
+    // Reset Ken Burns on the incoming image
+    const nextImg = next.querySelector('img');
+    if (nextImg) {
+      nextImg.style.transition = 'none';
+      nextImg.style.transform = 'scale(1.15)';
+      // Force reflow
+      nextImg.offsetHeight;
+    }
+
+    // Crossfade: bring next on top, fade it in
+    next.style.zIndex = '3';
+    next.style.opacity = '0';
+    next.classList.add('active');
+
+    // Animate crossfade
+    requestAnimationFrame(() => {
+      next.style.transition = 'opacity 1s cubic-bezier(0.16, 1, 0.3, 1)';
+      next.style.opacity = '1';
+
+      // Ken Burns zoom on the incoming image
+      if (nextImg) {
+        nextImg.style.transition = 'transform 4s cubic-bezier(0.16, 1, 0.3, 1)';
+        nextImg.style.transform = 'scale(1)';
+      }
+    });
+
+    // After transition completes, clean up the old slide
+    setTimeout(() => {
+      current.classList.remove('active');
+      current.style.opacity = '0';
+      current.style.zIndex = '1';
+      current.style.transition = '';
+      next.style.zIndex = '2';
+      next.style.transition = '';
+    }, 1050);
+
+    currentImg = nextIndex;
+  }
+
+  function nextImage() {
+    if (isPausedImg) return;
+    const next = (currentImg + 1) % totalImgs;
+    transitionToImage(next);
+  }
+
+  function startImageCarousel() {
+    if (imgTimer) clearInterval(imgTimer);
+    imgTimer = setInterval(nextImage, IMAGE_INTERVAL);
+  }
+
+  // Pause on hover, resume on leave
+  const heroEl = document.getElementById('home');
+  if (heroEl) {
+    heroEl.addEventListener('mouseenter', () => {
+      isPausedImg = true;
+    });
+    heroEl.addEventListener('mouseleave', () => {
+      isPausedImg = false;
+    });
+  }
+
+  // Start the carousel
+  startImageCarousel();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>

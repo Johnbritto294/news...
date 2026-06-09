@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NEXUS — Features | News & Magazine</title>
+<meta name="description" content="Explore NEXUS featured stories covering politics, technology, science, culture, and more. Curated by award-winning journalists."/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=DM+Sans:wght@300;400;500;600&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --ink:#0a0a0f;
+  --paper:#f8f5f0;
+  --red:#e8200c;
+  --gold:#d4a017;
+  --mid:#3a3a4a;
+  --light:#e8e4dc;
+  --white:#ffffff;
+  --nav-h:100px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{font-family:'DM Sans',sans-serif;background:var(--paper);color:var(--ink);overflow-x:hidden}
+html.menu-open,body.menu-open{overflow:hidden;height:100%}
+
+/* LOADER */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px}
+.loader-logo{font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--white);letter-spacing:8px;opacity:0;animation:loaderPop .5s .3s forwards}
+.loader-bar{width:200px;height:2px;background:#333;overflow:hidden}
+.loader-fill{height:100%;background:var(--red);animation:loaderFill 1.8s ease forwards}
+.loader-text{font-family:'DM Sans',sans-serif;font-size:11px;letter-spacing:4px;color:#666;text-transform:uppercase;opacity:0;animation:loaderPop .4s .5s forwards}
+@keyframes loaderPop{to{opacity:1}}
+@keyframes loaderFill{0%{width:0}100%{width:100%}}
+body.loaded #loader{animation:loaderOut .5s 2s forwards}
+@keyframes loaderOut{to{opacity:0;pointer-events:none}}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--light)}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* CURSOR */
+.cursor{position:fixed;width:10px;height:10px;background:var(--red);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:transform .1s}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1.5px solid var(--red);border-radius:50%;pointer-events:none;z-index:9997;transform:translate(-50%,-50%);transition:all .15s ease;opacity:.5}
+body:hover .cursor-ring{opacity:1}
+
+/* TICKER */
+.ticker-bar{background:var(--red);color:var(--white);height:36px;display:flex;align-items:center;overflow:hidden;position:relative;z-index:100}
+.ticker-label{background:var(--ink);color:var(--white);font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:2px;padding:0 20px;height:100%;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:0 0 auto;position:relative;z-index:2}
+.ticker-label::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--red);flex:0 0 auto}
+.ticker-content{display:flex;align-items:center;animation:tickerScroll 30s linear infinite;white-space:nowrap;flex:1 1 auto;min-width:0;overflow:hidden}
+.ticker-content span{font-size:12px;letter-spacing:1px;padding:0 30px;border-right:1px solid rgba(255,255,255,.3)}@keyframes tickerScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* NAVBAR */
+nav{position:sticky;top:0;z-index:500;background:rgba(248,245,240,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--light);transition:all .3s}
+nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.1)}
+nav.scrolled .nav-inner{height:70px}
+nav.scrolled .nav-logo img{height:55px !important}
+.nav-inner{max-width:1400px;margin:0 auto;padding:0 40px;height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:30px;transition:height .3s ease}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:38px;color:var(--ink);text-decoration:none;letter-spacing:4px;position:relative;margin-left:20px}
+.nav-logo span{color:var(--red)}
+.nav-logo img{height:90px !important;display:block;transition:height .3s ease}
+.nav-logo::after{content:'';position:absolute;bottom:-2px;left:0;width:100%;height:2px;background:var(--red);transform:scaleX(0);transform-origin:right;transition:.3s}
+.nav-logo:hover::after{transform:scaleX(1);transform-origin:left}
+.page-logo{margin-bottom:8px}.page-logo img{height:60px;display:block}
+.nav-links{display:flex;align-items:center;gap:6px;list-style:none}
+.nav-links a{font-size:13px;font-weight:500;letter-spacing:.5px;color:var(--mid);text-decoration:none;padding:8px 14px;border-radius:4px;transition:all .25s;position:relative;text-transform:uppercase}
+.nav-links a::after{content:'';position:absolute;bottom:4px;left:14px;right:14px;height:1.5px;background:var(--red);transform:scaleX(0);transition:.25s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-links a.active{color:#ff6b00;font-weight:700}
+.nav-links a.active::after{transform:scaleX(1);background:#ff6b00}
+.nav-right{display:flex;align-items:center;gap:12px}
+.btn-login{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1.5px solid var(--ink);padding:8px 20px;border-radius:2px;transition:all .25s}
+.btn-login:hover{background:var(--ink);color:var(--paper)}
+.btn-subscribe{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--white);background:var(--red);padding:8px 20px;border-radius:2px;text-decoration:none;border:1.5px solid var(--red);transition:all .25s;position:relative;overflow:hidden}
+.btn-subscribe::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:rgba(255,255,255,.15);transition:.3s}
+.btn-subscribe:hover::before{left:100%}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);transition:.3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* MOBILE MENU */
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  top: var(--nav-h);
+  background: radial-gradient(circle at 100% 0%, rgba(232, 32, 12, 0.18), transparent 50%), 
+              radial-gradient(circle at 0% 100%, rgba(212, 160, 23, 0.08), transparent 50%), 
+              #0a0a0f;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  z-index: 499;
+  display: flex;
+  flex-direction: column;
+  padding: 50px 40px;
+  gap: 12px;
+  transform: translateX(100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  counter-reset: menu-counter;
+}
+.mobile-menu.open {
+  transform: translateX(0);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile) {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  position: relative;
+  padding-left: 55px;
+  display: flex;
+  align-items: center;
+  height: 55px;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(20px);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile)::before {
+  counter-increment: menu-counter;
+  content: "0" counter(menu-counter);
+  position: absolute;
+  left: 0;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--red);
+  letter-spacing: 2px;
+  opacity: 0.6;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile)::after {
+  content: '';
+  position: absolute;
+  left: 55px;
+  bottom: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, var(--red), var(--gold));
+  transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile):hover {
+  color: var(--white);
+  padding-left: 65px;
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile):hover::before {
+  opacity: 1;
+  color: var(--white);
+  transform: scale(1.1);
+}
+.mobile-menu a:not(.btn-login-mobile):not(.btn-subscribe-mobile):hover::after {
+  width: 40px;
+}
+.mobile-menu a.active:not(.btn-login-mobile):not(.btn-subscribe-mobile) {
+  color: #ff6b00;
+  font-weight: 800;
+  padding-left: 65px;
+}
+.mobile-menu a.active:not(.btn-login-mobile):not(.btn-subscribe-mobile)::before {
+  color: var(--gold);
+  opacity: 1;
+}
+.mobile-menu a.active:not(.btn-login-mobile):not(.btn-subscribe-mobile)::after {
+  width: 40px;
+  background: var(--red);
+}
+
+/* Entrance Animations on open */
+.mobile-menu.open a:not(.btn-login-mobile):not(.btn-subscribe-mobile) {
+  opacity: 1;
+  transform: translateY(0);
+}
+.mobile-menu.open a:nth-child(1) { transition-delay: 0.1s; }
+.mobile-menu.open a:nth-child(2) { transition-delay: 0.15s; }
+.mobile-menu.open a:nth-child(3) { transition-delay: 0.2s; }
+.mobile-menu.open a:nth-child(4) { transition-delay: 0.25s; }
+.mobile-menu.open a:nth-child(5) { transition-delay: 0.3s; }
+.mobile-menu.open a:nth-child(6) { transition-delay: 0.35s; }
+
+.mobile-menu-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease 0.4s, transform 0.5s ease 0.4s;
+}
+.mobile-menu.open .mobile-menu-actions {
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-login-mobile {
+  display: block;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--white);
+  padding: 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+}
+.btn-login-mobile:hover {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--white);
+  box-shadow: 0 10px 25px rgba(255, 255, 255, 0.08);
+}
+.btn-subscribe-mobile {
+  display: block;
+  text-align: center;
+  background: linear-gradient(135deg, var(--red) 0%, #c41a0a 100%);
+  border: none;
+  color: var(--white);
+  padding: 16px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(232, 32, 12, 0.3);
+}
+.btn-subscribe-mobile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(232, 32, 12, 0.5);
+  background: linear-gradient(135deg, #ff331f 0%, var(--red) 100%);
+}
+
+/* SECTION BASE */
+section{padding:80px 0}
+.container{max-width:1400px;margin:0 auto;padding:0 40px}
+.section-header{display:flex;align-items:baseline;gap:20px;margin-bottom:48px}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:3px;color:var(--ink)}
+.section-line{flex:1;height:1px;background:var(--light)}
+.section-more{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:2px;transition:opacity .2s}
+.section-more:hover{opacity:.7}
+
+/* CATEGORY TABS */
+.cat-tabs{display:flex;gap:0;margin-bottom:40px;border-bottom:2px solid var(--light);overflow-x:auto}
+.cat-tab{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:12px 20px;cursor:pointer;color:var(--mid);border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .2s;white-space:nowrap}
+.cat-tab.active,.cat-tab:hover{color:var(--red);border-bottom-color:var(--red)}
+
+/* FEATURED BENTO GRID */
+.featured-bento{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-bottom:32px}
+.featured-main{position:relative;overflow:hidden;cursor:pointer;background:var(--ink);border-radius:4px;min-height:580px}
+.featured-main img{width:100%;height:100%;object-fit:cover;transition:transform .8s ease}
+.featured-main:hover img{transform:scale(1.05)}
+.featured-main-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,15,0) 40%,rgba(10,10,15,.92) 100%);transition:background .4s}
+.featured-main:hover .featured-main-overlay{background:linear-gradient(180deg,rgba(10,10,15,.2) 0%,rgba(10,10,15,.95) 100%)}
+.featured-main-content{position:absolute;bottom:0;left:0;right:0;padding:48px}
+.featured-main .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--white);background:var(--red);padding:7px 16px;margin-bottom:20px;border-radius:2px}
+.featured-main h3{font-family:'Playfair Display',serif;font-size:38px;font-weight:900;color:var(--white);line-height:1.15;margin-bottom:20px;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.featured-main:hover h3{color:var(--gold)}
+.featured-main .excerpt{font-size:15px;line-height:1.7;color:rgba(255,255,255,.75);margin-bottom:24px;max-width:520px}
+.featured-main .meta{display:flex;align-items:center;gap:16px;font-size:11px;color:rgba(255,255,255,.55);letter-spacing:.5px;text-transform:uppercase}
+.featured-main .meta strong{color:var(--gold);font-weight:600}
+.featured-sidebar{display:flex;flex-direction:column;gap:24px}
+.featured-side-card{position:relative;overflow:hidden;cursor:pointer;background:var(--ink);border-radius:4px;flex:1;min-height:0}
+.featured-side-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.featured-side-card:hover img{transform:scale(1.06)}
+.featured-side-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,15,.1) 0%,rgba(10,10,15,.88) 100%);transition:background .4s}
+.featured-side-card:hover .featured-side-overlay{background:linear-gradient(180deg,rgba(10,10,15,.3) 0%,rgba(10,10,15,.95) 100%)}
+.featured-side-content{position:absolute;bottom:0;left:0;right:0;padding:28px}
+.featured-side-card .tag{display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);background:var(--red);padding:4px 12px;margin-bottom:12px;border-radius:2px}
+.featured-side-card h3{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--white);line-height:1.35;margin-bottom:10px}
+.featured-side-card:hover h3{color:var(--gold)}
+.featured-side-card .meta{font-size:10px;color:rgba(255,255,255,.55);letter-spacing:.5px;text-transform:uppercase}
+.featured-side-card .meta strong{color:var(--gold);font-weight:600}
+
+/* HORIZONTAL ROW */
+.featured-h-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:24px}
+.featured-h-card{position:relative;overflow:hidden;cursor:pointer;background:var(--ink);border-radius:4px;aspect-ratio:16/10}
+.featured-h-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.featured-h-card:hover img{transform:scale(1.06)}
+.featured-h-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,15,.1) 0%,rgba(10,10,15,.88) 100%);transition:background .4s}
+.featured-h-card:hover .featured-h-overlay{background:linear-gradient(180deg,rgba(10,10,15,.3) 0%,rgba(10,10,15,.95) 100%)}
+.featured-h-content{position:absolute;bottom:0;left:0;right:0;padding:24px}
+.featured-h-card .tag{font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);margin-bottom:8px;display:block}
+.featured-h-card:hover .tag{color:var(--gold)}
+.featured-h-card h3{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:var(--white);line-height:1.4;margin-bottom:8px}
+.featured-h-card:hover h3{color:var(--gold)}
+.featured-h-card .meta{font-size:10px;color:rgba(255,255,255,.5);letter-spacing:.5px}
+
+/* FOOTER */
+footer{background:var(--ink);color:var(--white);padding:80px 0 0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:60px}
+.footer-brand .logo{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:4px;margin-bottom:16px;display:block}
+.footer-brand .logo span{color:var(--red)}
+.footer-brand .logo img{height:90px;display:block;opacity:1}
+.footer-brand p{font-size:13px;line-height:1.7;color:rgba(255,255,255,.5);margin-bottom:24px}
+.footer-social{display:flex;gap:8px}
+.footer-social a{width:34px;height:34px;border:1px solid #333;display:flex;align-items:center;justify-content:center;font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:all .2s}
+.footer-social a:hover{background:var(--red);border-color:var(--red);color:var(--white)}
+.footer-col h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid #222}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.footer-col ul li a{font-size:13px;color:rgba(255,255,255,.5);text-decoration:none;transition:color .2s;display:flex;align-items:center;gap:6px}
+.footer-col ul li a:hover{color:var(--white)}
+.footer-col ul li a::before{content:'→';font-size:10px;opacity:0;transition:.2s;margin-right:-10px}
+.footer-col ul li a:hover::before{opacity:1;margin-right:0}
+.footer-bottom{border-top:1px solid #1a1a2a;padding:24px 0;display:flex;align-items:center;justify-content:space-between}
+.footer-bottom p{font-size:11px;color:#444;letter-spacing:.5px}
+.footer-bottom nav{display:flex;gap:20px}
+.footer-bottom nav a{font-size:11px;color:#444;text-decoration:none;transition:color .2s}
+.footer-bottom nav a:hover{color:var(--red)}
+
+/* ENTRANCE ANIMATIONS */
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(30px);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+.reveal-scale{opacity:0;transform:scale(.95);transition:all .7s cubic-bezier(.25,.8,.25,1)}
+.reveal-scale.visible{opacity:1;transform:scale(1)}
+.delay-1{transition-delay:.1s}
+.delay-2{transition-delay:.2s}
+.delay-3{transition-delay:.3s}
+.delay-4{transition-delay:.4s}
+.delay-5{transition-delay:.5s}
+
+/* 3D TILT EFFECT */
+.tilt-3d{transition:transform .4s ease}
+
+/* BACKGROUND ANIMATION */
+.bg-anim{position:relative;overflow:hidden}
+.bg-anim::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(232,32,12,.04) 0%,transparent 70%);border-radius:50%;top:-200px;right:-200px;animation:bgFloat 8s ease-in-out infinite}
+.bg-anim::after{content:'';position:absolute;width:400px;height:400px;background:radial-gradient(circle,rgba(212,160,23,.04) 0%,transparent 70%);border-radius:50%;bottom:-100px;left:-100px;animation:bgFloat 10s ease-in-out infinite reverse}
+@keyframes bgFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .featured-bento{grid-template-columns:1fr}
+  .featured-h-row{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:40px}
+}
+@media(max-width:900px){
+  .container{padding:0 20px}
+  .nav-inner{padding:0 20px;height:70px !important}
+  .nav-logo img{height:50px !important}
+  .nav-logo{margin-left:0}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .nav-right .btn-login, .nav-right .btn-subscribe {display:none}
+  .mobile-menu{top:70px}
+  .featured-bento{grid-template-columns:1fr}
+  .featured-h-row{grid-template-columns:1fr 1fr}
+  .featured-main{min-height:400px}
+}
+@media(max-width:600px){
+  .featured-bento{grid-template-columns:1fr}
+  .featured-h-row{grid-template-columns:1fr}
+  .featured-main{min-height:320px}
+  .featured-main h3{font-size:28px}
+  .featured-main-content{padding:28px}
+  .footer-grid{grid-template-columns:1fr}
+}
+
+/* MICRO INTERACTIONS */
+button,a{transition:all .25s}
+.btn-pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,32,12,.4)}50%{box-shadow:0 0 0 10px rgba(232,32,12,0)}}
+
+/* FLOATING LABEL */
+.float-cta{position:fixed;bottom:30px;right:30px;z-index:400;background:var(--red);color:var(--white);border:none;width:52px;height:52px;border-radius:50%;font-size:20px;cursor:pointer;box-shadow:0 4px 20px rgba(232,32,12,.4);transition:transform .3s,box-shadow .3s}
+.float-cta:hover{transform:scale(1.1) rotate(90deg);box-shadow:0 8px 30px rgba(232,32,12,.5)}
+
+/* TOP PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--red);z-index:9999;transition:width .1s}
+</style>
+</head>
+<body>
+
+
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Float Button -->
+<button class="float-cta" title="Back to Top">↑</button>
+
+<!-- TICKER -->
+<div class="ticker-bar">
+  <div class="ticker-label">BREAKING</div>
+  <div class="ticker-content" id="ticker">
+    <span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+    <span>World Leaders Gather for Climate Summit in Geneva</span>
+    <span>SpaceX Launches 50th Mission of the Year</span>
+    <span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+    <span>Olympic Preparations Intensify in Host City</span>
+    <span>Central Banks Signal Interest Rate Decisions Coming</span>
+    <span>Global Markets Hit Record Highs as Tech Sector Surges</span>
+    <span>World Leaders Gather for Climate Summit in Geneva</span>
+    <span>SpaceX Launches 50th Mission of the Year</span>
+    <span>AI Technology Reshapes Healthcare Industry Worldwide</span>
+    <span>Olympic Preparations Intensify in Host City</span>
+    <span>Central Banks Signal Interest Rate Decisions Coming</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo" style="display:inline-block;"><img src="images/stacklylogo.webp" alt="Stackly" style="height:90px; display:block;"></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="features.html" class="active">Features</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="blog.html">Blog</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <a href="login.html" class="btn-login">Login</a>
+      <a href="contact.html" class="btn-subscribe">Get Started</a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="index.html">Home</a>
+  <a href="features.html" class="active">Features</a>
+  <a href="services.html">Services</a>
+  <a href="about.html">About</a>
+  <a href="blog.html">Blog</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html">Contact</a>
+  <div class="mobile-menu-actions">
+    <a href="login.html" class="btn-login-mobile">Login</a>
+    <a href="contact.html" class="btn-subscribe-mobile">Get Started</a>
+  </div>
+</div>
+
+<!-- FEATURED SECTION -->
+<section id="features" style="padding:80px 0;background:var(--paper)" class="bg-anim">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Featured Stories</h2>
+      <div class="section-line"></div>
+      <a href="#" class="section-more">View All →</a>
+    </div>
+
+    <div class="featured-bento">
+      <div class="featured-main tilt-3d reveal">
+        <img src="images/07.webp"
+             onerror="this.src='images/08.webp'" alt="Feature 1"/>
+        <div class="featured-main-overlay"></div>
+        <div class="featured-main-content">
+          <span class="tag">Politics</span>
+          <h3>Senate Passes Landmark Infrastructure Bill After Months of Negotiations</h3>
+          <p class="excerpt">In a historic move, the Senate approved a sweeping infrastructure package that promises to reshape America's transportation, broadband, and energy systems for decades to come.</p>
+          <div class="meta"><span>By <strong>Sarah Mitchell</strong></span> <span>·</span> <span>Mar 14, 2026</span> <span>·</span> <span>4 min read</span></div>
+        </div>
+      </div>
+      <div class="featured-sidebar">
+        <div class="featured-side-card tilt-3d reveal delay-2">
+          <img src="images/09.webp"
+               onerror="this.src='images/10.webp'" alt="Feature 2"/>
+          <div class="featured-side-overlay"></div>
+          <div class="featured-side-content">
+            <span class="tag">Technology</span>
+            <h3>Quantum Computing Breakthrough Could Revolutionize Drug Discovery</h3>
+            <div class="meta"><span>By <strong>Marcus Chen</strong></span> <span>·</span> <span>Jun 2, 2026</span></div>
+          </div>
+        </div>
+        <div class="featured-side-card tilt-3d reveal delay-3">
+          <img src="images/11.webp"
+               onerror="this.src='images/08.webp'" alt="Feature 3"/>
+          <div class="featured-side-overlay"></div>
+          <div class="featured-side-content">
+            <span class="tag">Science</span>
+            <h3>Scientists Discover New Species of Deep Sea Creatures in Pacific Trenches</h3>
+            <div class="meta"><span>By <strong>Dr. Ana Rodriguez</strong></span> <span>·</span> <span>May 28, 2026</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-h-row">
+      <div class="featured-h-card tilt-3d reveal">
+        <img src="images/12.webp"
+             onerror="this.src='images/13.webp'" alt="Feature 4"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Health</span>
+          <h3>New Study Links Exercise to Significant Reduction in Alzheimer's Risk</h3>
+          <div class="meta">Mar 10, 2026 · 5 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-1">
+        <img src="images/14.webp"
+             onerror="this.src='images/15.webp'" alt="Feature 5"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Business</span>
+          <h3>Global Supply Chains Stabilize as Trade Agreements Take Effect</h3>
+          <div class="meta">Feb 22, 2026 · 6 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-2">
+        <img src="images/16.webp"
+             onerror="this.src='images/17.webp'" alt="Feature 6"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Culture</span>
+          <h3>Cannes Film Festival 2026: Top Picks and Must-See Screenings</h3>
+          <div class="meta">May 12, 2026 · 4 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-3">
+        <img src="images/18.webp"
+             onerror="this.src='images/19.webp'" alt="Feature 7"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Technology</span>
+          <h3>Open Source AI Models Gaining Ground Against Proprietary Systems</h3>
+          <div class="meta">Apr 8, 2026 · 7 min read</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-bento" style="margin-top:24px">
+      <div class="featured-side-card tilt-3d reveal" style="min-height:320px">
+        <img src="images/20.webp" onerror="this.src='images/21.webp'" alt="Feature 8"/>
+        <div class="featured-side-overlay"></div>
+        <div class="featured-side-content">
+          <span class="tag">Environment</span>
+          <h3>Global Initiatives Aim to Restore Coastal Ecosystems</h3>
+          <div class="meta">Feb 10, 2026 · 5 min read</div>
+        </div>
+      </div>
+      <div class="featured-side-card tilt-3d reveal delay-1" style="min-height:320px">
+        <img src="images/22.webp" onerror="this.src='images/23.webp'" alt="Feature 9"/>
+        <div class="featured-side-overlay"></div>
+        <div class="featured-side-content">
+          <span class="tag">Economy</span>
+          <h3>Cryptocurrency Regulations Tighten Across Major Markets</h3>
+          <div class="meta">Jan 25, 2026 · 4 min read</div>
+        </div>
+      </div>
+      <div class="featured-side-card tilt-3d reveal delay-2" style="min-height:320px">
+        <img src="images/24.webp" onerror="this.src='images/25.webp'" alt="Feature 10"/>
+        <div class="featured-side-overlay"></div>
+        <div class="featured-side-content">
+          <span class="tag">Innovation</span>
+          <h3>Next-Gen Batteries Promise to Revolutionize Electric Vehicles</h3>
+          <div class="meta">Dec 18, 2025 · 7 min read</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-h-row">
+      <div class="featured-h-card tilt-3d reveal">
+        <img src="images/26.webp" onerror="this.src='images/27.webp'" alt="Feature 11"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Society</span>
+          <h3>Urban Planning Shifts Focus to Walkability and Green Spaces</h3>
+          <div class="meta">Nov 30, 2025 · 5 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-1">
+        <img src="images/28.webp" onerror="this.src='images/29.webp'" alt="Feature 12"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Arts</span>
+          <h3>Modern Museum Exhibits Blend Physical and Digital Realms</h3>
+          <div class="meta">Oct 14, 2025 · 4 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-2">
+        <img src="images/30.webp" onerror="this.src='images/31.webp'" alt="Feature 13"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Sports</span>
+          <h3>Athletes Adopt AI-Driven Training Regimens for Peak Performance</h3>
+          <div class="meta">Sep 5, 2025 · 6 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-3">
+        <img src="images/34.webp" onerror="this.src='images/35.webp'" alt="Feature 14"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Travel</span>
+          <h3>Sustainable Tourism Trends Upward in Remote Destinations</h3>
+          <div class="meta">Aug 20, 2025 · 5 min read</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-bento" style="margin-top:24px">
+      <div class="featured-main tilt-3d reveal" style="min-height:480px">
+        <img src="images/36.webp" onerror="this.src='images/37.webp'" alt="Feature 15"/>
+        <div class="featured-main-overlay"></div>
+        <div class="featured-main-content">
+          <span class="tag">Design</span>
+          <h3>Minimalist Architecture Takes Over Major City Skylines</h3>
+          <p class="excerpt">From New York to Tokyo, a new wave of minimalist skyscrapers is redefining urban horizons with clean lines, sustainable materials, and breathtaking vertical gardens.</p>
+          <div class="meta"><span>By <strong>Elena Foster</strong></span> <span>·</span> <span>Nov 14, 2025</span> <span>·</span> <span>4 min read</span></div>
+        </div>
+      </div>
+      <div class="featured-sidebar">
+        <div class="featured-side-card tilt-3d reveal delay-2">
+          <img src="images/38.webp" onerror="this.src='images/39.webp'" alt="Feature 16"/>
+          <div class="featured-side-overlay"></div>
+          <div class="featured-side-content">
+            <span class="tag">Future</span>
+            <h3>Mars Colony Expansion Begins Phase Two of Habitat Construction</h3>
+            <div class="meta"><span>By <strong>Dr. Chen Wei</strong></span> <span>·</span> <span>Oct 30, 2025</span></div>
+          </div>
+        </div>
+        <div class="featured-side-card tilt-3d reveal delay-3">
+          <img src="images/42.webp" onerror="this.src='images/43.webp'" alt="Feature 17"/>
+          <div class="featured-side-overlay"></div>
+          <div class="featured-side-content">
+            <span class="tag">Finance</span>
+            <h3>Global Shift Towards Cashless Societies Accelerates</h3>
+            <div class="meta"><span>Sep 12, 2025</span> <span>·</span> <span>5 min read</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-h-row">
+      <div class="featured-h-card tilt-3d reveal">
+        <img src="images/44.webp" onerror="this.src='images/45.webp'" alt="Feature 18"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Automotive</span>
+          <h3>Self-Driving Taxis Become Standard in Three Major Metropolises</h3>
+          <div class="meta">Aug 8, 2025 · 5 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-1">
+        <img src="images/07.webp" onerror="this.src='images/08.webp'" alt="Feature 19"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Education</span>
+          <h3>Universities Embrace AI Tutors for Personalized Learning Paths</h3>
+          <div class="meta">Jul 15, 2025 · 4 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-2">
+        <img src="images/09.webp" onerror="this.src='images/10.webp'" alt="Feature 20"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Space</span>
+          <h3>Private Space Stations Enter Orbit as ISS Successor Takes Shape</h3>
+          <div class="meta">Jun 28, 2025 · 6 min read</div>
+        </div>
+      </div>
+      <div class="featured-h-card tilt-3d reveal delay-3">
+        <img src="images/11.webp" onerror="this.src='images/08.webp'" alt="Feature 21"/>
+        <div class="featured-h-overlay"></div>
+        <div class="featured-h-content">
+          <span class="tag">Health</span>
+          <h3>Gene Therapy Breakthrough Offers Hope for Inherited Conditions</h3>
+          <div class="meta">May 18, 2025 · 7 min read</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER SECTION -->
+<section style="padding:100px 0;background:var(--ink);position:relative;overflow:hidden">
+  <div class="container" style="position:relative;z-index:2">
+    <div class="reveal" style="text-align:center;max-width:720px;margin:0 auto">
+      <div style="display:inline-block;background:var(--red);color:var(--white);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:8px 20px;margin-bottom:24px;border-radius:2px">Stay Informed</div>
+      <h2 style="font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--white);letter-spacing:2px;margin-bottom:20px">Get the stories that <span style="color:var(--red)">matter</span> most</h2>
+      <p style="font-size:16px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:40px">Join 250,000+ readers who start their day with NEXUS's essential briefing on politics, technology, science, and culture.</p>
+      <form style="display:flex;gap:12px;max-width:520px;margin:0 auto" onsubmit="event.preventDefault(); window.location.href = '404.html';">
+        <input type="email" placeholder="Enter your email address" required style="flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:18px 24px;color:var(--white);font-size:14px;font-family:'DM Sans',sans-serif;outline:none;border-radius:2px;transition:border-color .3s" onfocus="this.style.borderColor='var(--red)'" onblur="this.style.borderColor='rgba(255,255,255,.15)'"/>
+        <button type="submit" style="background:var(--red);color:var(--white);border:none;padding:18px 36px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:all .3s;white-space:nowrap">Subscribe Free</button>
+      </form>
+      <p style="font-size:11px;color:rgba(255,255,255,.4);margin-top:20px">No spam. Unsubscribe anytime. Read our <a href="#" style="color:var(--gold);text-decoration:none">Privacy Policy</a>.</p>
+    </div>
+  </div>
+  <div style="position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(232,32,12,.15) 0%,transparent 70%);border-radius:50%;pointer-events:none"></div>
+  <div style="position:absolute;bottom:-200px;left:-200px;width:500px;height:500px;background:radial-gradient(circle,rgba(212,160,23,.1) 0%,transparent 70%);border-radius:50%;pointer-events:none"></div>
+</section>
+
+<!-- STATS STRIP -->
+<section style="padding:60px 0;background:var(--paper);border-top:1px solid var(--light);border-bottom:1px solid var(--light)">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;text-align:center">
+      <div class="reveal">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--red);letter-spacing:2px;line-height:1">12M+</div>
+        <div style="font-size:13px;color:var(--mid);letter-spacing:1px;text-transform:uppercase;margin-top:8px">Monthly Readers</div>
+      </div>
+      <div class="reveal delay-1">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--red);letter-spacing:2px;line-height:1">180+</div>
+        <div style="font-size:13px;color:var(--mid);letter-spacing:1px;text-transform:uppercase;margin-top:8px">Countries Reached</div>
+      </div>
+      <div class="reveal delay-2">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--red);letter-spacing:2px;line-height:1">350+</div>
+        <div style="font-size:13px;color:var(--mid);letter-spacing:1px;text-transform:uppercase;margin-top:8px">Award-Winning Journalists</div>
+      </div>
+      <div class="reveal delay-3">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:72px;color:var(--red);letter-spacing:2px;line-height:1">24/7</div>
+        <div style="font-size:13px;color:var(--mid);letter-spacing:1px;text-transform:uppercase;margin-top:8px">Breaking News Desk</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDITORS PICKS / MAGAZINE SECTION -->
+<section style="padding:80px 0;background:var(--white)">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Editor's Picks</h2>
+      <div class="section-line"></div>
+      <a href="#" class="section-more">View All →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+      <div class="reveal" style="display:flex;gap:24px;padding:24px;background:var(--paper);border-left:3px solid var(--red);transition:all .3s;cursor:pointer" onmouseover="this.style.background='var(--ink)';this.querySelectorAll('h3, .pick-meta, .pick-meta span').forEach(el=>el.style.color='var(--white)');this.querySelectorAll('.pick-meta .pick-author').forEach(el=>el.style.color='var(--gold)');this.querySelector('.pick-tag').style.background='var(--red)';this.querySelector('.pick-tag').style.color='var(--white)'" onmouseout="this.style.background='var(--paper)';this.querySelectorAll('h3, .pick-meta, .pick-meta span').forEach(el=>el.style.color='');this.querySelectorAll('.pick-meta .pick-author').forEach(el=>el.style.color='');this.querySelector('.pick-tag').style.background='var(--ink)';this.querySelector('.pick-tag').style.color='var(--red)'">
+        <div style="flex:1">
+          <span class="pick-tag" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--ink);color:var(--red);padding:6px 12px;margin-bottom:16px;border-radius:2px;transition:all .3s">Exclusive</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px;transition:color .3s">Inside the Shadowy World of Sovereign Wealth Funds Reshaping Global Influence</h3>
+          <div class="pick-meta" style="font-size:12px;color:var(--mid);letter-spacing:.5px;transition:color .3s"><span class="pick-author" style="color:var(--ink);font-weight:600;transition:color .3s">By David Park</span> <span style="margin:0 8px">·</span> <span>Jun 12, 2026</span> <span style="margin:0 8px">·</span> <span>18 min read</span></div>
+        </div>
+      </div>
+      <div class="reveal delay-1" style="display:flex;gap:24px;padding:24px;background:var(--paper);border-left:3px solid var(--gold);transition:all .3s;cursor:pointer" onmouseover="this.style.background='var(--ink)';this.querySelectorAll('h3, .pick-meta, .pick-meta span').forEach(el=>el.style.color='var(--white)');this.querySelectorAll('.pick-meta .pick-author').forEach(el=>el.style.color='var(--gold)');this.querySelector('.pick-tag').style.background='var(--gold)';this.querySelector('.pick-tag').style.color='var(--ink)'" onmouseout="this.style.background='var(--paper)';this.querySelectorAll('h3, .pick-meta, .pick-meta span').forEach(el=>el.style.color='');this.querySelectorAll('.pick-meta .pick-author').forEach(el=>el.style.color='');this.querySelector('.pick-tag').style.background='var(--ink)';this.querySelector('.pick-tag').style.color='var(--gold)'">
+        <div style="flex:1">
+          <span class="pick-tag" style="display:inline-block;font-size:9px;font-weight:700;letter-spacing:2px;text-transform:uppercase;background:var(--ink);color:var(--gold);padding:6px 12px;margin-bottom:16px;border-radius:2px;transition:all .3s">Investigation</span>
+          <h3 style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:12px;transition:color .3s">Six Months, Three Cabinet Ministers: How Our Team Took Down a Global Tax Scheme</h3>
+          <div class="pick-meta" style="font-size:12px;color:var(--mid);letter-spacing:.5px;transition:color .3s"><span class="pick-author" style="color:var(--ink);font-weight:600;transition:color .3s">By Rachel Kim</span> <span style="margin:0 8px">·</span> <span>Jun 8, 2026</span> <span style="margin:0 8px">·</span> <span>22 min read</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRENDING NOW -->
+<section style="padding:80px 0;background:var(--paper)">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Trending Now</h2>
+      <div class="section-line"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px">
+      <div class="reveal" style="display:flex;gap:16px;cursor:pointer;transition:transform .3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--red);line-height:1;opacity:.8">01</div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px">AI Now Rivals Human Experts in Diagnosing Rare Diseases</h4>
+          <div style="font-size:11px;color:var(--mid);text-transform:uppercase;letter-spacing:.5px">Health · 2.4M reads</div>
+        </div>
+      </div>
+      <div class="reveal delay-1" style="display:flex;gap:16px;cursor:pointer;transition:transform .3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--red);line-height:1;opacity:.8">02</div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px">Global Chip Shortage Ends as Three New Fabs Open in Arizona</h4>
+          <div style="font-size:11px;color:var(--mid);text-transform:uppercase;letter-spacing:.5px">Technology · 1.9M reads</div>
+        </div>
+      </div>
+      <div class="reveal delay-2" style="display:flex;gap:16px;cursor:pointer;transition:transform .3s" onmouseover="this.style.transform='translateY(-4px)'" onmouseout="this.style.transform=''">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:48px;color:var(--red);line-height:1;opacity:.8">03</div>
+        <div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:8px">Paris 2026 Warmest Games on Record Spark Climate Debate</h4>
+          <div style="font-size:11px;color:var(--mid);text-transform:uppercase;letter-spacing:.5px">Sports · 1.7M reads</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand reveal-left">
+        <span class="logo" style="display:inline-block;"><img src="images/stacklylogo-dark.webp" alt="Stackly" style="height:90px; display:block;"></span>
+        <p>NEXUS is an independent media organization committed to rigorous, fearless journalism. We believe in a future where truth is not a commodity and every voice deserves to be heard.</p>
+        <div class="footer-social">
+          <a href="404.html">𝕏</a>
+          <a href="404.html">f</a>
+          <a href="404.html">in</a>
+          <a href="404.html">▶</a>
+          <a href="404.html">📸</a>
+        </div>
+      </div>
+      <div class="footer-col reveal delay-1">
+        <h4>Sections</h4>
+        <ul>
+          <li><a href="404.html">World News</a></li>
+          <li><a href="404.html">Politics</a></li>
+          <li><a href="404.html">Technology</a></li>
+          <li><a href="404.html">Business</a></li>
+          <li><a href="404.html">Science</a></li>
+          <li><a href="404.html">Health</a></li>
+          <li><a href="404.html">Culture</a></li>
+          <li><a href="404.html">Sports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal delay-2">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="404.html">About Us</a></li>
+          <li><a href="404.html">Our Team</a></li>
+          <li><a href="404.html">Careers</a></li>
+          <li><a href="404.html">Advertise</a></li>
+          <li><a href="404.html">Press Room</a></li>
+          <li><a href="404.html">Ethics Policy</a></li>
+          <li><a href="404.html">Corrections</a></li>
+        </ul>
+      </div>
+      <div class="footer-col reveal delay-3">
+        <h4>Get Started</h4>
+        <ul>
+          <li><a href="404.html">Free Newsletter</a></li>
+          <li><a href="404.html">Digital Access</a></li>
+          <li><a href="404.html">Print Edition</a></li>
+          <li><a href="404.html">Student Offer</a></li>
+          <li><a href="404.html">Group Subscriptions</a></li>
+        </ul>
+        <div style="margin-top:24px">
+          <p style="font-size:11px;color:#555;margin-bottom:8px">Download Our App</p>
+          <div style="display:flex;gap:8px">
+        <a href="404.html" style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.5);border:1px solid #333;padding:6px 10px;text-decoration:none;transition:all .2s" onmouseover="this.style.background='#333'" onmouseout="this.style.background=''">App Store</a>
+        <a href="404.html" style="font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.5);border:1px solid #333;padding:6px 10px;text-decoration:none;transition:all .2s" onmouseover="this.style.background='#333'" onmouseout="this.style.background=''">Google Play</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 NEXUS Media Group. All rights reserved.</p>
+      <nav>
+        <a href="404.html">Privacy Policy</a>
+        <a href="404.html">Terms of Use</a>
+        <a href="404.html">Cookie Settings</a>
+        <a href="404.html">Sitemap</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => document.body.classList.add('loaded'), 2000);
+});
+
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.featured-card,.article-item,.blog-card,.podcast-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(2)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.5)';
+    ring.style.borderColor = 'var(--red)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.borderColor = 'var(--red)';
+  });
+});
+
+// Scroll progress
+const bar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+  bar.style.width = pct + '%';
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hamburger
+const ham = document.getElementById('hamburger');
+const menu = document.getElementById('mobileMenu');
+ham.addEventListener('click', () => {
+  ham.classList.toggle('open');
+  const isOpen = menu.classList.toggle('open');
+  document.documentElement.classList.toggle('menu-open', isOpen);
+  document.body.classList.toggle('menu-open', isOpen);
+});
+menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  ham.classList.remove('open');
+  menu.classList.remove('open');
+  document.documentElement.classList.remove('menu-open');
+  document.body.classList.remove('menu-open');
+}));
+
+// Reveal on scroll
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+revealEls.forEach(el => io.observe(el));
+
+// Tab switching
+function switchTab(el) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// 3D tilt
+document.querySelectorAll('.tilt-3d').forEach(el => {
+  el.addEventListener('mousemove', e => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    el.style.transform = `perspective(800px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = 'perspective(800px) rotateY(0) rotateX(0)';
+  });
+});
+
+// Float button scroll to top
+const floatCta = document.querySelector('.float-cta');
+if (floatCta) {
+  floatCta.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/animations.js"></script>
+</body>
+</html>
